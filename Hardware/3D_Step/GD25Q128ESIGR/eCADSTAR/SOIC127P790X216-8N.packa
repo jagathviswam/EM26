@@ -1,0 +1,13 @@
+(unit MM)
+
+(package "GD25Q128ESIGR"
+    (type UNDEF)
+    (uver 2)
+    (cuser "SamacSys")
+    (uuser "SamacSys")
+    (utime 2022-11-01-18:45:46)
+    (mountForm default
+        (footprintRef "SOIC127P790X216-8N")
+        (spec "System")
+    )
+)

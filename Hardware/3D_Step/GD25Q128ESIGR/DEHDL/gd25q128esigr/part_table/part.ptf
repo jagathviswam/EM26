@@ -1,0 +1,11 @@
+FILE_TYPE = MULTI_PHYS_TABLE;
+
+PART 'GD25Q128ESIGR'
+CLASS = IC
+{========================================================================================}
+:"MANUFACTURER_NAME", "MANUFACTURER_PART_NUMBER"= "PART_NUMBER", "JEDEC_TYPE", "PACK_TYPE", "MOUSER_PART_NUMBER", "MOUSER_PRICE/STOCK", "ARROW_PART_NUMBER", "ARROW_PRICE/STOCK", "DESCRIPTION", "DATASHEET", "HEIGHT";
+{========================================================================================}
+ "GigaDevice Semiconductor (HK) Limited", "GD25Q128ESIGR" (!) = "", "SOIC127P790X216-8N", "Small Outline Packages", "363-GD25Q128ESIGR", "https://www.mouser.co.uk/ProductDetail/GigaDevice/GD25Q128ESIGR?qs=GedFDFLaBXEn3Si%252BVvAJYw%3D%3D", "", "", "NOR Flash", "https://www.mouser.vn/ProductDetail/GigaDevice/GD25Q128ESIGR?qs=GedFDFLaBXEn3Si%252BVvAJYw%3D%3D", "2.16 mm"
+END_PART
+
+END.

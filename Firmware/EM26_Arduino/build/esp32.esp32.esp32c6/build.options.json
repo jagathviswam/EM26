@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..,..\\..",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "esp32:esp32:esp32c6",
+  "hardwareFolders": "C:\\Users\\jagath\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.3.0,C:\\Users\\jagath\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.3.0",
+  "otherLibrariesFolders": "C:\\Users\\jagath\\Documents\\Arduino\\libraries",
+  "sketchLocation": "C:\\Users\\jagath\\Documents\\Kaveon\\EM26\\EM26_Arduino"
+}

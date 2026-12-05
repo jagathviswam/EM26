@@ -1,0 +1,17 @@
+Removed Pin From Net: NetName=GND Pin=U3-30_1
+Removed Pin From Net: NetName=GND Pin=U3-30_2
+Removed Pin From Net: NetName=GND Pin=U3-30_3
+Removed Pin From Net: NetName=GND Pin=U3-30_4
+Removed Pin From Net: NetName=GND Pin=U3-30_5
+Removed Pin From Net: NetName=GND Pin=U3-30_6
+Removed Pin From Net: NetName=GND Pin=U3-30_7
+Removed Pin From Net: NetName=GND Pin=U3-30_8
+Removed Pin From Net: NetName=GND Pin=U3-30_9
+Removed Pin From Net: NetName=GND Pin=U3-30_10
+Removed Pin From Net: NetName=GND Pin=U3-30_11
+Removed Pin From Net: NetName=GND Pin=U3-30_12
+Added Pin To Net: NetName=4069~A Pin=R7-2
+Added Pin To Net: NetName=4069~A Pin=U-2
+Added Room: Name=CT and ZMPT
+Added Room: Name=ESP32 C6
+Added Room: Name=Power Supply

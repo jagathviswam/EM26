@@ -1,0 +1,57 @@
+# Created by Ultra Librarian 8.3.353 Copyright © 1999-2024
+# Frank Frank, Accelerated Designs
+
+StartFootprints
+
+Footprint (Name "FUS_RGEF250_TYCO_TYC")
+Pad (Name "1") (Location 0, 0) (HoleSize 35) (Surface False) (Rotation 0) (ExpandMask 0) (ExpandPaste -27.5)
+PadShape (Size 55, 55) (Shape Rectangular) (Layer Top)
+PadShape (Size 55, 55) (Shape Rectangular) (Layer Bottom)
+EndPad
+Pad (Name "2") (Location 200, 0) (HoleSize 35) (Surface False) (Rotation 0) (ExpandMask 0) (ExpandPaste -27.5)
+PadShape (Size 55, 55) (Shape Rounded) (Layer Top)
+PadShape (Size 55, 55) (Shape Rounded) (Layer Bottom)
+EndPad
+Line (Width 6) (Start -85, -70) (End -85, 70) (Layer Mechanical15) 
+Line (Width 6) (Start -85, 70) (End 285, 70) (Layer Mechanical15) 
+Line (Width 6) (Start 285, 70) (End 285, -70) (Layer Mechanical15) 
+Line (Width 6) (Start 285, -70) (End -85, -70) (Layer Mechanical15) 
+Polygon (PointCount 4) (Layer Mechanical15) 
+Point (-85, -70)
+Point (-85, 70)
+Point (285, 70)
+Point (285, -70)
+EndPolygon
+Polygon (PointCount 4) (Layer Mechanical15) 
+Point (-75, -60)
+Point (-75, 60)
+Point (275, 60)
+Point (275, -60)
+EndPolygon
+Line (Width 6) (Start -80, -65) (End 280, -65) (Layer TopOverlay) 
+Line (Width 6) (Start 280, -65) (End 280, 65) (Layer TopOverlay) 
+Line (Width 6) (Start 280, 65) (End -80, 65) (Layer TopOverlay) 
+Line (Width 6) (Start -80, 65) (End -80, -65) (Layer TopOverlay) 
+Line (Width 1) (Start -75, 21) (End -36, 60) (Layer Mechanical13) 
+Line (Width 1) (Start -75, -60) (End 275, -60) (Layer Mechanical13) 
+Line (Width 1) (Start 275, -60) (End 275, 60) (Layer Mechanical13) 
+Line (Width 1) (Start 275, 60) (End -75, 60) (Layer Mechanical13) 
+Line (Width 1) (Start -75, 60) (End -75, -60) (Layer Mechanical13) 
+Step (Name FUS_RGEF250_TYCO_TYC.step)
+EndFootprint
+EndFootprints
+
+StartComponents
+
+Component (Name "RGEF250") (PartCount 1) (DesPrefix "F?")
+Pin (Location 100, 0) (Rotation 180) (PinType Passive) (Length 100) (Width 0) (Designator Hidden "1") (Name Hidden "1") (PinSwap 0) (PartSwap 0) (PinSeq 1) (Part 1)
+Pin (Location 300, 0) (Rotation 0) (PinType Passive) (Length 100) (Width 0) (Designator Hidden "2") (Name Hidden "2") (PinSwap 0) (PartSwap 0) (PinSeq 2) (Part 1)
+Arc (Width 10) (Radius 50) (Location 150, 0) (StartAngle 0) (EndAngle 180) (Part 1)
+Arc (Width 10) (Radius 50) (Location 250, 0) (StartAngle 180) (EndAngle 360) (Part 1)
+Parameter (Name "Mfr_Name") (Location 0, 0) (Height 50) (Rotation 0) (Justification Center) (Value "TE Connectivity") (Part 1)
+Parameter (Name "RefDes") (Location 200, 125) (Height 137) (Rotation 0) (Justification Center) (Value "") (Part 1)
+Parameter (Name "Type") (Location 200, -250) (Height 137) (Rotation 0) (Justification Center) (Value "") (Part 1)
+Description (Value "No Description Available") (Part 1)
+Footprint (Name "FUS_RGEF250_TYCO_TYC")
+EndComponent
+EndComponents

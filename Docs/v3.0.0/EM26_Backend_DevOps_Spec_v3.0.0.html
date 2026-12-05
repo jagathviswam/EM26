@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EM26 Backend & DevOps Integration Specification (v3.0.0)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm 16mm 14mm;
+    @bottom-left {
+      content: "EM26 Cloud, MQTT & Offline Storage Specification (v3.0.0)";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      color: #5C6B63;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #1B5E3A;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1E2421;
+    font-size: 9.3pt;
+    line-height: 1.5;
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    padding: 24mm 20mm 20mm 20mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(160deg, #FFFFFF 0%, #FFF6F0 55%, #F2F9F5 100%);
+    page-break-after: always;
+  }
+  .cover-top-bar {
+    height: 8px;
+    width: 100%;
+    background: linear-gradient(90deg, #D95D1E 0%, #2E7D52 60%, #1B5E3A 100%);
+    border-radius: 4px;
+    margin-bottom: 28px;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: #FFF4ED;
+    color: #B8430D;
+    border: 1px solid #F7C9AE;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-size: 27pt;
+    font-weight: 800;
+    color: #163826;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .cover h1 span { color: #D95D1E; }
+  .cover-sub {
+    font-size: 11.5pt;
+    color: #4A5550;
+    max-width: 158mm;
+    margin-bottom: 24px;
+  }
+  .cover-diagram {
+    background: #FFFFFF;
+    border: 1px solid #D6E2DA;
+    border-left: 5px solid #1B5E3A;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 8px 0 22px 0;
+  }
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 1px solid #D6E2DA;
+  }
+  .cover-meta td {
+    padding: 8.5px 14px;
+    border-bottom: 1px solid #E8EFEA;
+    font-size: 9pt;
+  }
+  .cover-meta td:first-child {
+    width: 34%;
+    font-weight: 700;
+    color: #B8430D;
+    background: #FFF8F3;
+  }
+  .cover-footer {
+    border-top: 2px solid #1B5E3A;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #5C6B63;
+  }
+
+  h2 {
+    font-size: 13.5pt;
+    font-weight: 800;
+    color: #1B5E3A;
+    border-bottom: 2px solid #D95D1E;
+    padding-bottom: 4px;
+    margin: 16px 0 9px 0;
+    page-break-after: avoid;
+  }
+  h2 .num { color: #D95D1E; margin-right: 6px; }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #163826;
+    margin: 12px 0 5px 0;
+    page-break-after: avoid;
+  }
+  p { margin-bottom: 7px; }
+  ul, ol { margin: 5px 0 9px 18px; }
+  li { margin-bottom: 3px; }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 12px 0;
+    font-size: 8.3pt;
+    page-break-inside: avoid;
+  }
+  table.data th {
+    background: #1B5E3A;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 6.5px 8px;
+    font-weight: 700;
+    border: 1px solid #1B5E3A;
+  }
+  table.data td {
+    padding: 5.5px 8px;
+    border: 1px solid #D6E2DA;
+    vertical-align: top;
+  }
+  table.data tr:nth-child(even) td { background: #F7FBF8; }
+
+  code {
+    font-family: 'Consolas', 'Cascadia Code', monospace;
+    font-size: 8.1pt;
+    background: #FFF4ED;
+    color: #B8430D;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 1px solid #FAD7C4;
+  }
+  pre {
+    font-family: 'Consolas', 'Cascadia Code', monospace;
+    font-size: 7.8pt;
+    line-height: 1.4;
+    background: #18231D;
+    color: #E8F3EC;
+    padding: 9px 11px;
+    border-radius: 6px;
+    border-left: 4px solid #D95D1E;
+    margin: 6px 0 11px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+
+  .callout {
+    padding: 9px 11px;
+    border-radius: 6px;
+    margin: 8px 0 11px 0;
+    font-size: 8.6pt;
+    page-break-inside: avoid;
+  }
+  .callout-orange {
+    background: #FFF4ED;
+    border: 1px solid #F7C9AE;
+    border-left: 4px solid #D95D1E;
+  }
+  .callout-green {
+    background: #ECF7F0;
+    border: 1px solid #B7DEC6;
+    border-left: 4px solid #1B5E3A;
+  }
+  .callout-title { font-weight: 700; margin-bottom: 2px; display: block; }
+  .callout-orange .callout-title { color: #B8430D; }
+  .callout-green .callout-title { color: #1B5E3A; }
+
+  .svg-box {
+    border: 1px solid #D6E2DA;
+    border-radius: 8px;
+    padding: 10px;
+    background: #FAFDFB;
+    margin: 8px 0 12px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-top-bar"></div>
+    <div class="cover-badge">Backend &amp; DevOps Interface Specification</div>
+    <h1>EM26 Cloud, MQTT &amp;<br><span>Offline Storage Specification</span></h1>
+    <p class="cover-sub">
+      Complete contract for HTTPS device provisioning &amp; backup APIs, AWS IoT Core mTLS topics,
+      telemetry payload schemas, configurable data intervals, and 15 MB offline flash replay for Firmware <strong>v3.0.0</strong>.
+    </p>
+
+    <div class="cover-diagram">
+      <svg viewBox="0 0 680 130" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B5E3A"/>
+          </marker>
+          <marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#D95D1E"/>
+          </marker>
+        </defs>
+        <rect x="10" y="25" width="150" height="80" rx="8" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.8"/>
+        <text x="85" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B5E3A">EM26 Edge (v3.0.0)</text>
+        <text x="85" y="65" text-anchor="middle" font-size="8.5" fill="#4A5550">2s RAM Ring (64 slots)</text>
+        <text x="85" y="79" text-anchor="middle" font-size="8.5" fill="#4A5550">15 MB Flash (491,520 rec)</text>
+        <text x="85" y="93" text-anchor="middle" font-size="8.5" fill="#4A5550">NTP + mTLS Port 443</text>
+
+        <line x1="160" y1="48" x2="245" y2="48" stroke="#1B5E3A" stroke-width="1.8" marker-end="url(#aG)"/>
+        <text x="202" y="42" text-anchor="middle" font-size="8" font-weight="700" fill="#1B5E3A">HTTPS Claim</text>
+
+        <line x1="160" y1="82" x2="245" y2="82" stroke="#D95D1E" stroke-width="1.8" marker-end="url(#aO)"/>
+        <text x="202" y="76" text-anchor="middle" font-size="8" font-weight="700" fill="#D95D1E">MQTT ALPN 443</text>
+
+        <rect x="250" y="18" width="195" height="44" rx="6" fill="#FFF4ED" stroke="#D95D1E" stroke-width="1.6"/>
+        <text x="347" y="37" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B8430D">360watts Provisioning API</text>
+        <text x="347" y="51" text-anchor="middle" font-size="8" fill="#4A5550">api.360watts.com/api/devices/*</text>
+
+        <rect x="250" y="72" width="195" height="44" rx="6" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.6"/>
+        <text x="347" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B5E3A">AWS IoT Core (ap-south-1)</text>
+        <text x="347" y="105" text-anchor="middle" font-size="8" fill="#4A5550">4 PUB Topics | 6 SUB Topics</text>
+
+        <line x1="445" y1="94" x2="505" y2="94" stroke="#1B5E3A" stroke-width="1.8" marker-end="url(#aG)"/>
+
+        <rect x="510" y="38" width="158" height="72" rx="8" fill="#1B5E3A"/>
+        <text x="589" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Backend Ingestion</text>
+        <text x="589" y="78" text-anchor="middle" font-size="8.2" fill="#D5EDE0">Caret (^) Telemetry Parser</text>
+        <text x="589" y="92" text-anchor="middle" font-size="8.2" fill="#D5EDE0">OTA / Config / Time Push</text>
+      </svg>
+    </div>
+
+    <table class="cover-meta">
+      <tr><td>Firmware Version</td><td><strong>v3.0.0</strong> (<code>FIRMWARE_VERSION = "v3.0.0"</code>)</td></tr>
+      <tr><td>Transport &amp; Security</td><td>TLS 1.2+ mTLS on Port <code>443</code>, ALPN <code>x-amzn-mqtt-ca</code>, AmazonRootCA1</td></tr>
+      <tr><td>MQTT Broker Endpoint</td><td><code>a3abbajlzutkd4-ats.iot.ap-south-1.amazonaws.com</code> (KeepAlive <code>60s</code>, Buffer <code>2048 B</code>)</td></tr>
+      <tr><td>HTTPS APIs</td><td><code>/api/devices/provision</code> &amp; <code>/api/devices/backup</code></td></tr>
+      <tr><td>Default Cadences</td><td>Online: <code>2000 ms</code> sample / <code>60000 ms</code> batch flush | Offline: <code>5000 ms</code> flash log</td></tr>
+      <tr><td>Target Audience</td><td>Backend Engineers, DevOps / Cloud Architects, IoT Platform Teams</td></tr>
+    </table>
+  </div>
+
+  <div class="cover-footer">
+    <span>Kaveon / 360watts — EM26 Cloud &amp; Edge Platform</span>
+    <span>Document ID: EM26-API-v3.0.0</span>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1 ==================== -->
+<h2><span class="num">01</span> HTTPS Provisioning &amp; Backup Vault APIs</h2>
+<p>
+  Before connecting to AWS IoT Core, unprovisioned EM26 devices communicate over HTTPS (Port 443) with
+  <code>api.360watts.com</code>. Note that the device uses <code>WiFiClientSecure::setInsecure()</code> for these two
+  bootstrapping calls to conserve internal flash, then enforces full <code>AmazonRootCA1</code> + mTLS for all MQTT traffic.
+</p>
+
+<h3>1.1 Device Claim Endpoint</h3>
+<table class="data">
+  <thead><tr><th>Property</th><th>Specification</th></tr></thead>
+  <tbody>
+    <tr><td>Endpoint</td><td><code>POST https://api.360watts.com/api/devices/provision</code> (Timeout: <code>15,000 ms</code>)</td></tr>
+    <tr><td>Headers</td><td><code>Content-Type: application/json</code>, <code>X-Claim-Token: &lt;claimToken&gt;</code></td></tr>
+    <tr><td>Request Body</td><td><code>{"hwId":"&lt;hwId&gt;","model":"esp32-energymeter","claimNonce":"&lt;claimToken&gt;"}</code></td></tr>
+    <tr><td>Success Codes</td><td><code>200 OK</code> (newly claimed) or <code>409 Conflict</code> (already registered; must still return credentials)</td></tr>
+    <tr><td>Fallback Behavior</td><td>If <code>403</code> is returned for default token <code>IM_YOUR_DEVICE</code>, firmware retries once with registered tenant token.</td></tr>
+  </tbody>
+</table>
+<pre>// Expected 200 / 409 JSON Response:
+{
+  "deviceId": "0001360wem26",
+  "credentials": {
+    "mqttEndpoint": "a3abbajlzutkd4-ats.iot.ap-south-1.amazonaws.com",
+    "mqttCert": "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n",
+    "mqttKey":  "-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----\n"
+  }
+}</pre>
+
+<h3>1.2 Cloud Backup Vault Endpoint (Restore &amp; Sync)</h3>
+<p>
+  On boot, if Sectors 1 &amp; 2 are empty, the meter queries <code>/api/devices/backup</code> <strong>before</strong> attempting a new claim:
+</p>
+<pre>// 1. Restore Query (POST https://api.360watts.com/api/devices/backup)
+Request : {"hwId":"&lt;hwId&gt;","action":"restore"}
+Response: 200 OK -> Same JSON as /provision + optional "lastKwh": 124.512, "lastKvarh": 14.205
+
+// 2. Post-Claim Backup Sync (automatically called after successful /provision)
+Request : {"hwId":"&lt;hwId&gt;","action":"backup_sync","deviceId":"&lt;deviceId&gt;"}
+Response: 200 OK or 204 No Content</pre>
+
+<!-- ==================== SECTION 2 ==================== -->
+<h2><span class="num">02</span> MQTT Connection &amp; Topic Matrix (v3.0.0)</h2>
+<ul>
+  <li><strong>Client ID:</strong> <code>&lt;deviceId&gt;</code> (max 32 chars)</li>
+  <li><strong>Last Will &amp; Testament (LWT):</strong> Topic <code>devices/&lt;deviceId&gt;/data/status</code>, Payload <code>"offline"</code>, QoS <code>1</code>, Retain <code>false</code></li>
+  <li><strong>Reconnect Watchdog:</strong> Non-blocking retry every <code>10,000 ms</code> when Wi-Fi is up.</li>
+</ul>
+
+<h3>2.1 Published Topics (Device &rarr; AWS IoT Core)</h3>
+<table class="data">
+  <thead>
+    <tr><th>Topic</th><th>Cadence / Trigger</th><th>Format &amp; Example</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/data/energymeter</code></td>
+      <td>Online: 2s samples flushed in 60s RAM batches (chunks of 5).<br>Offline replay: chunks of 5 every 400 ms.</td>
+      <td>Caret-delimited (<code>^</code>) telemetry string (see Section 3.1).</td>
+    </tr>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/data/status</code></td>
+      <td>On MQTT connect + every <code>60,000 ms</code> + LWT <code>"offline"</code>.</td>
+      <td><code>&lt;deviceId&gt;^&lt;unixTs&gt;^v3.0.0^^1^1^&lt;ip&gt;^&lt;rssiDbm&gt;^&lt;tempC&gt;^&lt;uptimeSec&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/ack</code></td>
+      <td>Immediate upon processing config, OTA, Wi-Fi, calib, or cmd.</td>
+      <td><code>&lt;configFlag&gt;^&lt;otaFlag&gt;^&lt;wifiFlag&gt;</code> (e.g. <code>1^0^0</code>, <code>0^1^0</code>, <code>0^0^1</code>)</td>
+    </tr>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/data/event</code></td>
+      <td>On system lifecycle or remote command events.</td>
+      <td>JSON: <code>{"deviceId":"...","timestamp":...,"event":"...","type":"info|warning","message":"..."}</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.2 Subscribed Topics (AWS IoT Core &rarr; Device, QoS 1)</h3>
+<table class="data">
+  <thead>
+    <tr><th>Topic</th><th>Accepted Payload(s)</th><th>Device Action &amp; Ack</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/cmd</code></td>
+      <td>Substring match: <code>reboot</code> / <code>restart</code>, <code>factory_reset</code> / <code>rst</code>, <code>e-mem</code> / <code>erase-mem</code>, or inline <code>cal ...</code></td>
+      <td>Publishes <code>ack(0^0^0)</code> + event, saves kWh, executes command.</td>
+    </tr>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/data/config</code></td>
+      <td>JSON: <code>{"publish_interval_ms":2000,"offline_interval_ms":5000}</code> (also accepts <code>online_interval_ms</code>; valid: <code>1000–3600000</code>)</td>
+      <td>Updates intervals, persists to Flash <strong>Sector 6</strong>, sends <code>ack(1^0^0)</code> + <code>config_updated</code>.</td>
+    </tr>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/data/ota</code></td>
+      <td>JSON: <code>{"url":"https://...bin","version":"3.0.1","sha256":"..."}</code></td>
+      <td>Sends <code>ack(0^1^0)</code> + <code>ota_started</code>, downloads to inactive partition, reboots.</td>
+    </tr>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/data/wifi</code></td>
+      <td>JSON: <code>{"ssid":"...","password":"..."}</code> OR Caret: <code>1^ssid^pass</code> / <code>ssid^pass</code></td>
+      <td>Sends <code>ack(0^0^1)</code> + <code>wifi_updated</code>, saves Sector 0, reconnects Wi-Fi.</td>
+    </tr>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/data/calibration</code></td>
+      <td>JSON: <code>{"v1":230,"v2":230,"v3":230,"i1":5,"i2":5,"i3":5}</code> OR <code>{"v1Ref":600,"i1Scale":1,...}</code> OR Caret: <code>v1,v2,v3^i1,i2,i3</code></td>
+      <td>Computes/applies calibration, saves Flash <strong>Sector 3</strong>, sends <code>ack(1^0^0)</code> + <code>calibration_updated</code>.</td>
+    </tr>
+    <tr>
+      <td><code>devices/&lt;deviceId&gt;/data/time</code></td>
+      <td>JSON: <code>{"timestamp":1765000000}</code> OR raw epoch string (must be <code>&gt; 1700000000</code>)</td>
+      <td>Calls <code>settimeofday()</code>, publishes <code>time_synced</code> event.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 3 ==================== -->
+<h2 class="page-break"><span class="num">03</span> Telemetry Payload Schemas &amp; Queries</h2>
+
+<h3>3.1 Live &amp; Offline Energy Telemetry (<code>/data/energymeter</code>)</h3>
+<pre>// Live Online Payload Example:
+0001360wem26^1765000120^1^V:231.4,230.8,229.9^I:4.520,4.480,4.510^F:50.01,50.01,50.01^PA:1045.9,1034.0,1036.8,3116.7^QA:45.2,42.1,44.0,131.3^SA:1046.9,1034.9,1037.7,3119.5^PF:0.999,0.999,0.999,0.999</pre>
+
+<table class="data">
+  <thead><tr><th>Segment</th><th>Fields</th><th>Format / Precision</th><th>Offline Replay Value</th></tr></thead>
+  <tbody>
+    <tr><td>Header</td><td><code>deviceId^unixTs^nodeId</code></td><td>String, uint32 epoch (s), Node <code>1</code></td><td>Exact reconstructed Unix epoch (s)</td></tr>
+    <tr><td><code>V:</code></td><td>Phase A, B, C RMS Voltage (V)</td><td><code>%.1f,%.1f,%.1f</code></td><td>Exact stored <code>float</code> from Flash</td></tr>
+    <tr><td><code>I:</code></td><td>Phase A, B, C RMS Current (A)</td><td><code>%.3f,%.3f,%.3f</code></td><td>Exact stored <code>float</code> from Flash</td></tr>
+    <tr><td><code>F:</code></td><td>Line Frequency (Hz) x3</td><td><code>%.2f,%.2f,%.2f</code></td><td><code>0.00,0.00,0.00</code></td></tr>
+    <tr><td><code>PA:</code></td><td>Active Power A, B, C, Total (W)</td><td><code>%.1f,%.1f,%.1f,%.1f</code></td><td><code>0.0,0.0,0.0,0.0</code></td></tr>
+    <tr><td><code>QA:</code></td><td>Reactive Power A, B, C, Total (VAR)</td><td><code>%.1f,%.1f,%.1f,%.1f</code></td><td><code>0.0,0.0,0.0,0.0</code></td></tr>
+    <tr><td><code>SA:</code></td><td>Apparent Power A, B, C, Total (VA)</td><td><code>%.1f,%.1f,%.1f,%.1f</code></td><td><code>0.0,0.0,0.0,0.0</code></td></tr>
+    <tr><td><code>PF:</code></td><td>Power Factor A, B, C, Total</td><td><code>%.3f,%.3f,%.3f,%.3f</code></td><td><code>0.000,0.000,0.000,0.000</code></td></tr>
+  </tbody>
+</table>
+
+<div class="callout callout-orange">
+  <span class="callout-title">Backend Ingestion Note: Detecting Offline-Replayed Records</span>
+  Offline flash records store only <code>timestamp</code>, <code>vA..vC</code>, and <code>iA..iC</code> (32 bytes/record). When replayed, <code>F:0.00,0.00,0.00</code> and <code>PA:0.0,0.0,0.0,0.0</code> are transmitted. Backend ingestion pipelines should detect <code>F == 0</code> and optionally compute apparent power <code>V &times; I</code> or tag the record as <code>source: "offline_replay"</code>.
+</div>
+
+<h3>3.2 Heartbeat Status (<code>/data/status</code>) &amp; Event Log (<code>/data/event</code>)</h3>
+<pre>// Status Heartbeat (every 60s):
+0001360wem26^1765000120^v3.0.0^^1^1^192.168.1.45^-58^41.2^3612
+// Fields: [0]deviceId ^ [1]unixTs ^ [2]fwVer ^ [3]configId(empty) ^ [4]cfgVer(1) ^ [5]linkCode(1) ^ [6]ip ^ [7]rssiDbm ^ [8]tempC ^ [9]uptimeSec
+
+// Event JSON (/data/event):
+{"deviceId":"0001360wem26","timestamp":1765000125,"event":"config_updated","type":"info","message":"Configuration updated and saved to flash"}</pre>
+
+<!-- ==================== SECTION 4 ==================== -->
+<h2><span class="num">04</span> Data Intervals, RAM Batching &amp; 15 MB Offline Storage</h2>
+
+<div class="svg-box">
+  <svg viewBox="0 0 680 155" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="aG2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B5E3A"/>
+      </marker>
+      <marker id="aO2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#D95D1E"/>
+      </marker>
+    </defs>
+    <rect x="10" y="45" width="125" height="62" rx="6" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.6"/>
+    <text x="72" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B5E3A">ADC + Power Calc</text>
+    <text x="72" y="83" text-anchor="middle" font-size="8" fill="#4A5550">Online: 2s | Offline: 5s</text>
+    <text x="72" y="96" text-anchor="middle" font-size="8" fill="#4A5550">(Sector 6 Persistent)</text>
+
+    <line x1="135" y1="62" x2="185" y2="38" stroke="#1B5E3A" stroke-width="1.6" marker-end="url(#aG2)"/>
+    <text x="155" y="42" font-size="7.5" font-weight="700" fill="#1B5E3A">ONLINE</text>
+
+    <line x1="135" y1="90" x2="185" y2="115" stroke="#D95D1E" stroke-width="1.6" marker-end="url(#aO2)"/>
+    <text x="152" y="116" font-size="7.5" font-weight="700" fill="#D95D1E">OFFLINE</text>
+
+    <rect x="190" y="12" width="210" height="52" rx="6" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.6"/>
+    <text x="295" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B5E3A">Dynamic RAM Ring Buffer</text>
+    <text x="295" y="46" text-anchor="middle" font-size="8" fill="#4A5550">64 slots (~2 min). Flushes every 60s (30 rec)</text>
+    <text x="295" y="57" text-anchor="middle" font-size="8" fill="#4A5550">in paced chunks of 5 (150ms tick)</text>
+
+    <rect x="190" y="88" width="210" height="54" rx="6" fill="#FFF4ED" stroke="#D95D1E" stroke-width="1.6"/>
+    <text x="295" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B8430D">15 MB GD25Q128 Ring Buffer</text>
+    <text x="295" y="122" text-anchor="middle" font-size="8" fill="#4A5550">3,840 sectors (491,520 x 32 B records)</text>
+    <text x="295" y="133" text-anchor="middle" font-size="8" fill="#4A5550">Ping-Pong Meta (Sectors 5 &amp; 7) + 95% FIFO</text>
+
+    <!-- Spillover arrow -->
+    <line x1="295" y1="64" x2="295" y2="85" stroke="#D95D1E" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#aO2)"/>
+    <text x="348" y="78" font-size="7.5" font-weight="700" fill="#B8430D">Drop/Full Spillover</text>
+
+    <line x1="400" y1="38" x2="475" y2="62" stroke="#1B5E3A" stroke-width="1.6" marker-end="url(#aG2)"/>
+    <line x1="400" y1="115" x2="475" y2="90" stroke="#D95D1E" stroke-width="1.6" marker-end="url(#aO2)"/>
+    <text x="442" y="114" font-size="7.5" font-weight="700" fill="#B8430D">5 rec / 400ms</text>
+
+    <rect x="480" y="45" width="185" height="62" rx="8" fill="#1B5E3A"/>
+    <text x="572" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">AWS IoT Core MQTT</text>
+    <text x="572" y="85" text-anchor="middle" font-size="8" fill="#D5EDE0">Requires NTP Sync (&ge; 1.7e9)</text>
+    <text x="572" y="98" text-anchor="middle" font-size="8" fill="#D5EDE0">Zero-Data-Loss Guarantee</text>
+  </svg>
+</div>
+
+<table class="data">
+  <thead><tr><th>Parameter</th><th>Constant / Default</th><th>v3.0.0 Behavior</th></tr></thead>
+  <tbody>
+    <tr><td>Online Sample Interval</td><td><code>TELEMETRY_INTERVAL_MS = 2000</code></td><td>Samples every 2s into RAM; remotely tunable (1s–3600s) via <code>/data/config</code>.</td></tr>
+    <tr><td>Online Batch Flush</td><td><code>ONLINE_BATCH_INTERVAL_MS = 60000</code></td><td>Flushes 30 records/min in chunks of 5 every 150 ms (25 ms gap).</td></tr>
+    <tr><td>Offline Log Interval</td><td><code>OFFLINE_INTERVAL_MS = 5000</code></td><td>Logs 32 B record to flash every 5s; tunable via <code>/data/config</code>.</td></tr>
+    <tr><td>Offline Capacity</td><td><code>OFFLINE_MAX_RECORDS = 491,520</code></td><td>15 MB (Sectors 256–4095): ~28.4 days @ 5s, ~11.4 days @ 2s.</td></tr>
+    <tr><td>FIFO Overflow Guard</td><td><code>OFFLINE_95_PCT_RECORDS = 466,944</code></td><td>At 95% full, discards oldest 1 day (<code>43,200</code> records) to prevent lockup.</td></tr>
+    <tr><td>Metadata Wear-Leveling</td><td>Sectors 5 &amp; 7 (Ping-Pong)</td><td>Saved every 12 records or 60s; monotonic <code>seq</code> + checksum selects newest valid sector.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

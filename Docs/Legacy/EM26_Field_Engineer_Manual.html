@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EM26 Energy Meter - Field Engineer Commissioning Manual</title>
+  <style>
+    :root {
+      --primary: #e55d2b;
+      --primary-dark: #c94d22;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.6;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    /* Header Banner */
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 40px;
+      position: relative;
+      border-bottom: 4px solid var(--primary);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .header p {
+      font-size: 15px;
+      color: #94a3b8;
+      max-width: 700px;
+    }
+
+    /* Content Area */
+    .content {
+      padding: 40px;
+    }
+
+    .section {
+      margin-bottom: 48px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .step-num {
+      background: var(--primary);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Workflow Cards */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .flow-card {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .flow-card .num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .flow-card .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .flow-card .desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Mobile Phone UI Showcase */
+    .showcase-row {
+      display: flex;
+      gap: 36px;
+      align-items: flex-start;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .phone-mockup {
+      width: 330px;
+      background: #0f172a;
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+      border: 4px solid #334155;
+    }
+    .phone-screen {
+      background: #f0f2f5;
+      border-radius: 26px;
+      padding: 20px 16px;
+      overflow: hidden;
+      font-family: -apple-system, sans-serif;
+    }
+
+    /* Exact SoftAP Form Mirror */
+    .app-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .app-header {
+      color: #e55d2b;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .app-sub {
+      color: #64748b;
+      font-size: 10.5px;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    .app-label {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .app-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 600;
+      outline: none;
+    }
+    .app-input:focus {
+      border-color: #e55d2b;
+      background: #fff;
+    }
+    .app-hint {
+      display: block;
+      color: #94a3b8;
+      font-size: 8.5px;
+      margin-top: -5px;
+      margin-bottom: 8px;
+    }
+    .app-btn {
+      width: 100%;
+      padding: 10px;
+      background: #e55d2b;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(229,93,43,0.3);
+    }
+    .app-footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 9px;
+      margin-top: 12px;
+    }
+
+    /* Explanation alongside phone */
+    .phone-explain {
+      flex: 1;
+      min-width: 300px;
+    }
+    .instruction-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .instruction-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .instruction-card p, .instruction-card ul {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+    .instruction-card ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+    .instruction-card li {
+      margin-bottom: 4px;
+    }
+
+    /* 1P vs 3P Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 24px 0;
+    }
+    .compare-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: #ffffff;
+    }
+    .compare-card.three-phase {
+      border-color: #3b82f6;
+    }
+    .compare-card.single-phase {
+      border-color: #10b981;
+    }
+    .compare-card .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .compare-card.three-phase .tag {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .compare-card.single-phase .tag {
+      background: #d1fae5;
+      color: #047857;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #38bdf8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 8px 0;
+      overflow-x: auto;
+    }
+
+    /* Staging and Transition Flow Diagram */
+    .seq-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+    .seq-step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+    .seq-step:last-child {
+      margin-bottom: 0;
+    }
+    .seq-badge {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .seq-text h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .seq-text p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Alert Boxes */
+    .alert {
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .alert-warning {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      color: #92400e;
+    }
+    .alert-success {
+      background: var(--success-bg);
+      border-left: 4px solid var(--success);
+      color: #166534;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    th, td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        border: none;
+        box-shadow: none;
+        max-width: 100%;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- Header Banner -->
+  <div class="header">
+    <span class="badge">Official Field Commissioning Manual</span>
+    <h1>EM26 Smart Energy Meter Installation Guide</h1>
+    <p>Field engineer procedure for physical sensor wiring, SoftAP captive portal calibration, temporary staging hotspot provisioning, and cloud customer Wi-Fi replacement.</p>
+  </div>
+
+  <div class="content">
+
+    <!-- Section 1: Overview Workflow -->
+    <div class="section">
+      <h2 class="section-title"><span class="step-num">★</span> The 4-Step Field Setup Workflow</h2>
+      <div class="workflow-grid">
+        <div class="flow-card">
+          <div class="num">Step 1</div>
+          <div class="title">Clamp CTs & Power</div>
+          <div class="desc">Connect voltage terminals V1-V3 and clamp CT sensors towards load.</div>
+        </div>
+        <div class="flow-card">
+          <div class="num">Step 2</div>
+          <div class="title">Connect to SoftAP</div>
+          <div class="desc">Join Wi-Fi <strong>EM26-Setup</strong> and open <strong>http://192.168.4.1</strong>.</div>
+        </div>
+        <div class="flow-card">
+          <div class="num">Step 3</div>
+          <div class="title">Calibrate & Save</div>
+          <div class="desc">Enter Hardware ID and calibration targets (1P or 3P).</div>
+        </div>
+        <div class="flow-card">
+          <div class="num">Step 4</div>
+          <div class="title">Hotspot Staging</div>
+          <div class="desc">Turn on <strong>360Watts</strong> phone hotspot. Cloud provisions customer Wi-Fi.</div>
+        </div>
+      </div>
+
+      <div class="alert alert-warning">
+        <strong>⚡ CRITICAL HARDWARE RULE:</strong> When clipping the SCT-013 current clamps onto the electrical wires, the <strong>arrow printed on the plastic clamp body MUST point toward the load / consumer</strong> (away from the grid/mains supply). Clamping in reverse will result in negative power readings (-W).
+      </div>
+    </div>
+
+    <!-- Section 2: SoftAP Portal Walkthrough -->
+    <div class="section page-break">
+      <h2 class="section-title"><span class="step-num">1</span> SoftAP Configuration Portal (http://192.168.4.1)</h2>
+      <p style="font-size: 13.5px; color: var(--slate); margin-bottom: 20px;">
+        When a new or erased meter boots up, it automatically starts an access point named <strong>EM26-Setup</strong>. Connect your phone or laptop to it and open your browser to <strong>http://192.168.4.1</strong>.
+      </p>
+
+      <div class="showcase-row">
+        <!-- Phone Mockup with exact UI -->
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="app-card">
+              <div class="app-header">⚡ EM26 Energy Meter</div>
+              <div class="app-sub">Configure Hardware Identity, Claim Token, and Calibration. Connects via initial startup Wi-Fi (<strong>360Watts</strong>).</div>
+
+              <label class="app-label">Hardware ID *</label>
+              <input type="text" class="app-input" value="00001360wem26" readonly>
+              <span class="app-hint">Mandatory: Must contain "360wem26"</span>
+
+              <label class="app-label">Claim Token</label>
+              <input type="text" class="app-input" value="IM_YOUR_DEVICE" readonly>
+              <span class="app-hint">Default cloud claim token</span>
+
+              <label class="app-label">Voltage Calibration *</label>
+              <input type="text" class="app-input" value="v1-230,v2-230,v3-230" readonly>
+              <span class="app-hint">3P: v1-230,v2-230,v3-230 | 1P: v1-230</span>
+
+              <label class="app-label">Current Calibration *</label>
+              <input type="text" class="app-input" value="i1-3.2,i2-1.5,i3-2.8" readonly>
+              <span class="app-hint">3P: i1-3.2,i2-1.5,i3-2.8 | 1P: i1-3.2</span>
+
+              <button class="app-btn">Save & Connect</button>
+              <div class="app-footer">ESP32-C6 EM26 &nbsp;|&nbsp; 3-Phase Meter v2.2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explanations & Rules -->
+        <div class="phone-explain">
+          <div class="instruction-card">
+            <h4>📋 1. Hardware ID Field</h4>
+            <p>Every meter must have its unique hardware serial number entered from the casing sticker.</p>
+            <ul>
+              <li><strong>Mandatory Requirement:</strong> Must contain the text <code>360wem26</code>.</li>
+              <li><strong>Valid Examples:</strong> <code>00001360wem26</code>, <code>0001360wem26</code>, <code>BUILDING1-360WEM26</code>.</li>
+              <li>The portal will block submission if this text is missing.</li>
+            </ul>
+          </div>
+
+          <div class="instruction-card">
+            <h4>🔑 2. Claim Token Field</h4>
+            <p>Used to verify tenant registration on the 360watts cloud platform.</p>
+            <ul>
+              <li>Default value: <strong><code>IM_YOUR_DEVICE</code></strong>.</li>
+              <li>Unless given a custom token by the operations manager, keep the default.</li>
+            </ul>
+          </div>
+
+          <div class="instruction-card">
+            <h4>📶 3. Notice: No Wi-Fi Fields!</h4>
+            <p>You will notice there are no SSID or Password inputs on this screen! The meter is programmed to automatically use the <strong>360Watts</strong> staging hotspot to claim itself from the cloud first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Single-Phase vs Three-Phase Calibration -->
+    <div class="section page-break">
+      <h2 class="section-title"><span class="step-num">2</span> Calibration: Single-Phase vs Three-Phase</h2>
+      <p style="font-size: 13.5px; color: var(--slate); margin-bottom: 16px;">
+        Measure the true voltage and current with a handheld multimeter or reference calibrator, then enter the target reference numbers into the portal:
+      </p>
+
+      <div class="compare-grid">
+        <!-- 3-Phase Card -->
+        <div class="compare-card three-phase">
+          <span class="tag">Three-Phase Installation (3P)</span>
+          <p style="font-size: 12.5px; color: var(--slate); margin-bottom: 8px;">
+            For full 3-phase commercial and industrial panels. Provide calibration values for all 3 phases:
+          </p>
+          
+          <label class="app-label">Voltage Calibration Input:</label>
+          <div class="code-box">v1-230,v2-230,v3-230</div>
+          
+          <label class="app-label" style="margin-top: 8px;">Current Calibration Input:</label>
+          <div class="code-box">i1-3.2,i2-1.5,i3-2.8</div>
+
+          <ul style="font-size: 12px; color: var(--muted); margin-top: 10px; padding-left: 16px;">
+            <li>All 3 channels are calibrated independently.</li>
+            <li>Computes individual phases, line-to-line voltages (V_AB, V_BC, V_CA), and total 3-phase Watts and kWh.</li>
+          </ul>
+        </div>
+
+        <!-- 1-Phase Card -->
+        <div class="compare-card single-phase">
+          <span class="tag">Single-Phase Installation (1P)</span>
+          <p style="font-size: 12.5px; color: var(--slate); margin-bottom: 8px;">
+            For single-phase residential or sub-metering setups. Only provide values for Phase 1:
+          </p>
+
+          <label class="app-label">Voltage Calibration Input:</label>
+          <div class="code-box">v1-230</div>
+          <span style="font-size: 11px; color: var(--muted);">(or v1-230,v2-0,v3-0)</span>
+
+          <label class="app-label" style="margin-top: 8px;">Current Calibration Input:</label>
+          <div class="code-box">i1-3.2</div>
+          <span style="font-size: 11px; color: var(--muted);">(or i1-3.2,i2-0,i3-0)</span>
+
+          <ul style="font-size: 12px; color: var(--muted); margin-top: 10px; padding-left: 16px;">
+            <li>Phases B and C calibration factors are automatically zeroed out.</li>
+            <li>Engine calculates power and kWh strictly from Phase A. Phase B and C display 0V, 0A, 0W.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Hotspot Staging and Customer Wi-Fi -->
+    <div class="section page-break">
+      <h2 class="section-title"><span class="step-num">3</span> Staging Hotspot & Customer Wi-Fi Transition</h2>
+
+      <div class="alert alert-success">
+        <strong>How it works:</strong> You do NOT need the customer's Wi-Fi password during physical installation! The meter connects to your phone's temporary hotspot to complete registration, and the customer's network is sent remotely from the cloud.
+      </div>
+
+      <div class="seq-box">
+        <div class="seq-step">
+          <span class="seq-badge">Phase A</span>
+          <div class="seq-text">
+            <h5>Turn On Phone Mobile Hotspot</h5>
+            <p>Configure your smartphone hotspot with:</p>
+            <table style="width: 100%; margin-top: 6px;">
+              <tr><td style="width: 35%; font-weight: 700;">Hotspot SSID:</td><td><code>360Watts</code> (Case-sensitive)</td></tr>
+              <tr><td style="font-weight: 700;">Hotspot Password:</td><td><code>12345678</code></td></tr>
+              <tr><td style="font-weight: 700;">Band:</td><td><strong>2.4 GHz</strong> (Turn on "Maximize Compatibility" on iPhone)</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="seq-step">
+          <span class="seq-badge">Phase B</span>
+          <div class="seq-text">
+            <h5>Automatic Cloud Handshake & Claiming</h5>
+            <p>Within 20 seconds, the meter connects to your phone hotspot, reaches <code>https://api.360watts.com</code>, and downloads its permanent AWS IoT certificates.</p>
+          </div>
+        </div>
+
+        <div class="seq-step">
+          <span class="seq-badge">Phase C</span>
+          <div class="seq-text">
+            <h5>Remote Customer Wi-Fi Replacement</h5>
+            <p>The backend sends the customer's permanent Wi-Fi network (e.g. <code>1^Customer_Office^SecretPass99</code>). The meter overwrites <code>360Watts</code> in external flash, preserves your Hardware ID, and reboots permanently into the customer's router!</p>
+          </div>
+        </div>
+
+        <div class="seq-step">
+          <span class="seq-badge">Phase D</span>
+          <div class="seq-text">
+            <h5>Turn Off Phone Hotspot</h5>
+            <p>You will see the meter disconnect from your phone hotspot. It is now running permanently on the customer's network. Commissioning is complete!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Field Troubleshooting Reference -->
+    <div class="section">
+      <h2 class="section-title"><span class="step-num">4</span> Field Troubleshooting Quick Reference</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Symptom</th>
+            <th style="width: 35%;">Probable Cause</th>
+            <th style="width: 35%;">Field Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Negative Watts (-W)</strong></td>
+            <td>CT clamp installed in reverse.</td>
+            <td>Unclamp the SCT-013, rotate it 180°, and ensure arrow points toward the load.</td>
+          </tr>
+          <tr>
+            <td><strong>Wi-Fi broadcasts EM26-Setup after reboot</strong></td>
+            <td>Calibration was not saved or Hardware ID did not contain "360wem26".</td>
+            <td>Re-open <code>http://192.168.4.1</code> and ensure both Hardware ID and Calibration fields are filled.</td>
+          </tr>
+          <tr>
+            <td><strong>Meter does not connect to 360Watts hotspot</strong></td>
+            <td>Hotspot is broadcasting in 5 GHz band or typo in SSID/password.</td>
+            <td>Ensure hotspot is 2.4 GHz only, SSID is exactly <code>360Watts</code>, and password is <code>12345678</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Phase B and C show 0 Volts</strong></td>
+            <td>Normal behavior if calibrated for Single-Phase (1P).</td>
+            <td>If installing on a 3-Phase panel, re-calibrate entering all 3 phases (e.g. <code>v1-230,v2-230,v3-230</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

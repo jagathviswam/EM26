@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EM26 Field Provisioning & Commissioning Manual (v3.0.0)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm 16mm 14mm;
+    @bottom-left {
+      content: "EM26 3-Phase Smart Energy Meter — Provisioning Manual (v3.0.0)";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      color: #5C6B63;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #1B5E3A;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1E2421;
+    font-size: 9.5pt;
+    line-height: 1.52;
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Cover Page */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    padding: 24mm 20mm 20mm 20mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(160deg, #FFFFFF 0%, #F4FAF6 62%, #FFF5EE 100%);
+    position: relative;
+    page-break-after: always;
+  }
+  .cover-top-bar {
+    height: 8px;
+    width: 100%;
+    background: linear-gradient(90deg, #1B5E3A 0%, #2E7D52 50%, #D95D1E 100%);
+    border-radius: 4px;
+    margin-bottom: 28px;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: #ECF7F0;
+    color: #1B5E3A;
+    border: 1px solid #A8D5BA;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-size: 28pt;
+    font-weight: 800;
+    color: #163826;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .cover h1 span { color: #D95D1E; }
+  .cover-sub {
+    font-size: 12pt;
+    color: #4A5550;
+    max-width: 155mm;
+    margin-bottom: 28px;
+  }
+  .cover-diagram {
+    background: #FFFFFF;
+    border: 1px solid #D6E2DA;
+    border-left: 5px solid #D95D1E;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 10px 0 24px 0;
+  }
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 1px solid #D6E2DA;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .cover-meta td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #E8EFEA;
+    font-size: 9pt;
+  }
+  .cover-meta td:first-child {
+    width: 34%;
+    font-weight: 700;
+    color: #1B5E3A;
+    background: #F4FAF6;
+  }
+  .cover-footer {
+    border-top: 2px solid #D95D1E;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #5C6B63;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 14pt;
+    font-weight: 800;
+    color: #1B5E3A;
+    border-bottom: 2px solid #D95D1E;
+    padding-bottom: 4px;
+    margin: 18px 0 10px 0;
+    page-break-after: avoid;
+  }
+  h2 .num {
+    color: #D95D1E;
+    margin-right: 6px;
+  }
+  h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #163826;
+    margin: 13px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p { margin-bottom: 8px; }
+  ul, ol { margin: 6px 0 10px 18px; }
+  li { margin-bottom: 4px; }
+
+  /* Tables */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 8.6pt;
+    page-break-inside: avoid;
+  }
+  table.data th {
+    background: #1B5E3A;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 700;
+    border: 1px solid #1B5E3A;
+  }
+  table.data td {
+    padding: 6px 9px;
+    border: 1px solid #D6E2DA;
+    vertical-align: top;
+  }
+  table.data tr:nth-child(even) td { background: #F7FBF8; }
+
+  /* Code & Pre */
+  code {
+    font-family: 'Consolas', 'Cascadia Code', monospace;
+    font-size: 8.4pt;
+    background: #FFF4ED;
+    color: #B8430D;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 1px solid #FAD7C4;
+  }
+  pre {
+    font-family: 'Consolas', 'Cascadia Code', monospace;
+    font-size: 8pt;
+    line-height: 1.42;
+    background: #18231D;
+    color: #E8F3EC;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border-left: 4px solid #D95D1E;
+    margin: 8px 0 12px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+
+  /* Callouts */
+  .callout {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin: 10px 0 12px 0;
+    font-size: 8.8pt;
+    page-break-inside: avoid;
+  }
+  .callout-orange {
+    background: #FFF4ED;
+    border: 1px solid #F7C9AE;
+    border-left: 4px solid #D95D1E;
+  }
+  .callout-green {
+    background: #ECF7F0;
+    border: 1px solid #B7DEC6;
+    border-left: 4px solid #1B5E3A;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 3px;
+    display: block;
+  }
+  .callout-orange .callout-title { color: #B8430D; }
+  .callout-green .callout-title { color: #1B5E3A; }
+
+  /* Step Cards */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 14px 0;
+    page-break-inside: avoid;
+  }
+  .step-card {
+    border: 1px solid #D6E2DA;
+    border-top: 3px solid #D95D1E;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+  }
+  .step-card .step-num {
+    display: inline-block;
+    background: #1B5E3A;
+    color: #FFFFFF;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+  }
+  .step-card h4 {
+    font-size: 9.5pt;
+    color: #163826;
+    margin-bottom: 4px;
+  }
+  .svg-box {
+    border: 1px solid #D6E2DA;
+    border-radius: 8px;
+    padding: 10px;
+    background: #FAFDFB;
+    margin: 8px 0 14px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-top-bar"></div>
+    <div class="cover-badge">Field Commissioning &amp; Provisioning Guide</div>
+    <h1>EM26 3-Phase Smart Energy Meter<br><span>Provisioning Manual</span></h1>
+    <p class="cover-sub">
+      Step-by-step field commissioning, Wi-Fi dual-band SoftAP setup, HTTPS cloud claiming,
+      backup vault restoration, 3-phase calibration, and Serial CLI operations for Firmware <strong>v3.0.0</strong>.
+    </p>
+
+    <div class="cover-diagram">
+      <svg viewBox="0 0 680 125" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B5E3A"/>
+          </marker>
+        </defs>
+        <rect x="8" y="25" width="140" height="72" rx="8" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.8"/>
+        <text x="78" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1B5E3A">1. Power &amp; Boot</text>
+        <text x="78" y="67" text-anchor="middle" font-size="9" fill="#4A5550">GD25Q128 Check</text>
+        <text x="78" y="81" text-anchor="middle" font-size="9" fill="#4A5550">Sector 0 Wi-Fi Load</text>
+
+        <line x1="148" y1="61" x2="176" y2="61" stroke="#1B5E3A" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="180" y="25" width="150" height="72" rx="8" fill="#FFF4ED" stroke="#D95D1E" stroke-width="1.8"/>
+        <text x="255" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#B8430D">2. SoftAP Portal</text>
+        <text x="255" y="67" text-anchor="middle" font-size="9" fill="#4A5550">ESP32-EnergyMeter-Setup</text>
+        <text x="255" y="81" text-anchor="middle" font-size="9" fill="#4A5550">192.168.4.1 (Verify + ID)</text>
+
+        <line x1="330" y1="61" x2="358" y2="61" stroke="#1B5E3A" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="362" y="25" width="145" height="72" rx="8" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.8"/>
+        <text x="434" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#1B5E3A">3. Cloud Claim</text>
+        <text x="434" y="67" text-anchor="middle" font-size="9" fill="#4A5550">Backup Vault / HTTPS</text>
+        <text x="434" y="81" text-anchor="middle" font-size="9" fill="#4A5550">Sectors 1 &amp; 2 Certs</text>
+
+        <line x1="507" y1="61" x2="535" y2="61" stroke="#1B5E3A" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="539" y="25" width="133" height="72" rx="8" fill="#FFF4ED" stroke="#D95D1E" stroke-width="1.8"/>
+        <text x="605" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#B8430D">4. AWS IoT Live</text>
+        <text x="605" y="67" text-anchor="middle" font-size="9" fill="#4A5550">Port 443 ALPN mTLS</text>
+        <text x="605" y="81" text-anchor="middle" font-size="9" fill="#4A5550">2s Sample / 60s Batch</text>
+      </svg>
+    </div>
+
+    <table class="cover-meta">
+      <tr><td>Firmware Version</td><td><strong>v3.0.0</strong> (<code>FIRMWARE_VERSION = "v3.0.0"</code>)</td></tr>
+      <tr><td>Hardware Target</td><td><code>esp32-c6-em26-3phase</code> (ESP32-C6 + GD25Q128ESIGR 16 MB Flash)</td></tr>
+      <tr><td>Sensors Supported</td><td>3x ZMPT101B Voltage (IO0–IO2) + 3x SCT-013 100A:50mA CT (IO3–IO5)</td></tr>
+      <tr><td>Target Audience</td><td>Field Engineers, Commissioning Technicians, QA &amp; Production Operators</td></tr>
+      <tr><td>Provisioning Endpoints</td><td><code>https://api.360watts.com/api/devices/provision</code> &amp; <code>/backup</code></td></tr>
+      <tr><td>MQTT Broker</td><td><code>a3abbajlzutkd4-ats.iot.ap-south-1.amazonaws.com:443</code> (ALPN: <code>x-amzn-mqtt-ca</code>)</td></tr>
+    </table>
+  </div>
+
+  <div class="cover-footer">
+    <span>Kaveon / 360watts — EM26 Hardware &amp; Firmware Platform</span>
+    <span>Document ID: EM26-PROV-v3.0.0</span>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1 ==================== -->
+<h2><span class="num">01</span> System Overview &amp; Pre-Provisioning Requirements</h2>
+<p>
+  The EM26 is a 3-phase smart energy meter built on the <strong>ESP32-C6</strong> microcontroller with an external
+  <strong>GD25Q128ESIGR (16 MB SPI NOR Flash)</strong> for persistent credentials, calibration constants, cumulative energy
+  counters, and 15 MB of offline telemetry storage. Firmware <strong>v3.0.0</strong> introduces a hardened two-step SoftAP
+  captive portal with BSSID/channel locking for dual-band routers, automatic Cloud Backup Vault restoration, and
+  non-blocking background recovery.
+</p>
+
+<h3>1.1 Hardware Pinout &amp; Electrical Baseline</h3>
+<table class="data">
+  <thead>
+    <tr><th>Subsystem</th><th>Component / Signal</th><th>ESP32-C6 GPIO / Parameter</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Voltage Sensing</td><td>3x ZMPT101B (Phase A, B, C)</td><td><code>IO0</code> (V1), <code>IO1</code> (V2), <code>IO2</code> (V3)</td><td>ADC1 12-bit, 11 dB attenuation (3.3 V FS), 230 V nominal</td></tr>
+    <tr><td>Current Sensing</td><td>3x SCT-013 (100 A : 50 mA)</td><td><code>IO3</code> (I1), <code>IO4</code> (I2), <code>IO5</code> (I3)</td><td>2000:1 turns ratio, 50 &Omega; burden resistor</td></tr>
+    <tr><td>External Flash</td><td>GD25Q128ESIGR (16 MB)</td><td><code>CS=18</code>, <code>MOSI=19</code>, <code>MISO=20</code>, <code>SCK=21</code></td><td>JEDEC ID <code>0x00C84018</code> (4 KB sectors, 4096 total)</td></tr>
+    <tr><td>Serial Console</td><td>USB-UART / Debug Header</td><td><code>115200 baud</code> (8N1, Newline <code>\n</code>)</td><td>Used for CLI provisioning, calibration &amp; diagnostics</td></tr>
+  </tbody>
+</table>
+
+<h3>1.2 Network &amp; Firewall Prerequisites</h3>
+<ul>
+  <li><strong>2.4 GHz Wi-Fi Only:</strong> ESP32-C6 supports 2.4 GHz (802.11b/g/n/ax, WPA2-PSK, WPA3-SAE transitional). Dual-band routers sharing one SSID across 2.4 GHz and 5 GHz are fully supported—v3.0.0 locks onto the 2.4 GHz BSSID and channel during verification.</li>
+  <li><strong>Outbound HTTPS (Port 443):</strong> Must allow TLS connections to <code>api.360watts.com</code> for device claiming/backup and <code>pool.ntp.org</code> (UDP 123) for NTP clock synchronization.</li>
+  <li><strong>Outbound MQTT over Port 443:</strong> AWS IoT Core uses Port <code>443</code> with ALPN protocol <code>x-amzn-mqtt-ca</code> (firewall-friendly; no Port 8883 required).</li>
+</ul>
+
+<div class="callout callout-orange">
+  <span class="callout-title">Important Behavior in v3.0.0: One-Time Provisioning Lock</span>
+  Once valid Wi-Fi credentials are saved in External Flash Sector 0, the meter <strong>will NOT re-enter SoftAP mode</strong> on subsequent boots even if the Wi-Fi router is powered off or unreachable. Instead, it stays in Station mode and retries in the background every 10 seconds. To force SoftAP setup again on an already-provisioned unit, run <code>e-mem</code> or <code>rst</code> via Serial CLI (or MQTT <code>/cmd</code>).
+</div>
+
+<!-- ==================== SECTION 2 ==================== -->
+<h2><span class="num">02</span> Method A: Field Provisioning via SoftAP Captive Portal</h2>
+<p>
+  On a factory-blank or wiped unit (no valid <code>WifiRecord</code> in Sector 0), the EM26 automatically launches
+  a SoftAP hotspot and DNS captive portal (Port 53) on boot.
+</p>
+
+<div class="step-grid">
+  <div class="step-card">
+    <span class="step-num">STEP 1</span>
+    <h4>Connect to Meter Hotspot</h4>
+    <p>On a smartphone or laptop, connect to the open Wi-Fi network:</p>
+    <ul>
+      <li><strong>SSID:</strong> <code>ESP32-EnergyMeter-Setup</code></li>
+      <li><strong>Password:</strong> None (Open)</li>
+      <li><strong>Portal URL:</strong> <code>http://192.168.4.1</code> (auto-opens via captive portal)</li>
+    </ul>
+  </div>
+  <div class="step-card">
+    <span class="step-num">STEP 2</span>
+    <h4>Select 2.4 GHz Network &amp; Verify</h4>
+    <p>In <strong>Step 1: Wi-Fi Verification</strong>:</p>
+    <ul>
+      <li>Wait for the automatic 2.4 GHz scan (or click <strong>Rescan</strong>).</li>
+      <li>Select the target SSID (or <code>[ + Enter SSID Manually ]</code> for hidden SSIDs).</li>
+      <li>Enter password and click <strong>Verify Connection</strong> (tests STA link up to 12 s and captures BSSID + Channel).</li>
+    </ul>
+  </div>
+  <div class="step-card">
+    <span class="step-num">STEP 3</span>
+    <h4>Assign Hardware ID &amp; Claim Token</h4>
+    <p>Once verified, <strong>Step 2: Device Identity</strong> unlocks:</p>
+    <ul>
+      <li><strong>Hardware ID:</strong> Pre-filled with the ESP32-C6 factory MAC (e.g., <code>ACD2419CBD11</code>). Minimum 6 characters.</li>
+      <li><strong>Claim Token:</strong> Optional. Leave blank or default (<code>IM_YOUR_DEVICE</code>) for registered/restored devices, or enter tenant token.</li>
+    </ul>
+  </div>
+  <div class="step-card">
+    <span class="step-num">STEP 4</span>
+    <h4>Save, Reboot &amp; Auto-Claim</h4>
+    <p>Click <strong>Save &amp; Activate Device</strong>:</p>
+    <ul>
+      <li>Saves SSID, password, BSSID, channel, Hardware ID, and Claim Token to Flash <strong>Sector 0</strong>.</li>
+      <li>Displays confirmation page and reboots into Station mode.</li>
+      <li>Syncs NTP time and executes Cloud Provisioning automatically.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== SECTION 3 ==================== -->
+<h2 class="page-break"><span class="num">03</span> Cloud Claiming &amp; Backup Vault Sequence (v3.0.0)</h2>
+<p>
+  After Wi-Fi connects in Station mode, <code>CloudProvisioner.begin()</code> executes a deterministic 4-stage sequence
+  to obtain or restore AWS IoT Core mTLS credentials (Client Certificate + RSA Private Key) stored in Flash Sectors 1 &amp; 2.
+</p>
+
+<div class="svg-box">
+  <svg viewBox="0 0 680 235" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B5E3A"/>
+      </marker>
+      <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#D95D1E"/>
+      </marker>
+    </defs>
+
+    <!-- Stage 1 -->
+    <rect x="20" y="15" width="190" height="46" rx="6" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.6"/>
+    <text x="115" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#1B5E3A">1. Check Flash Sectors 1 &amp; 2</text>
+    <text x="115" y="49" text-anchor="middle" font-size="8.5" fill="#4A5550">Valid Cert &amp; Key (&gt;500 B)?</text>
+
+    <!-- Stage 2 -->
+    <rect x="20" y="88" width="190" height="52" rx="6" fill="#FFF4ED" stroke="#D95D1E" stroke-width="1.6"/>
+    <text x="115" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#B8430D">2. Query Cloud Backup Vault</text>
+    <text x="115" y="122" text-anchor="middle" font-size="8" fill="#4A5550">POST /api/devices/backup</text>
+    <text x="115" y="133" text-anchor="middle" font-size="8" fill="#4A5550">{"hwId": "...", "action": "restore"}</text>
+
+    <!-- Stage 3 -->
+    <rect x="20" y="168" width="190" height="54" rx="6" fill="#FFF4ED" stroke="#D95D1E" stroke-width="1.6"/>
+    <text x="115" y="187" text-anchor="middle" font-size="10" font-weight="700" fill="#B8430D">3. Dynamic HTTPS Claim</text>
+    <text x="115" y="201" text-anchor="middle" font-size="8" fill="#4A5550">POST /api/devices/provision</text>
+    <text x="115" y="213" text-anchor="middle" font-size="8" fill="#4A5550">HTTP 200 / 409 (+403 fallback)</text>
+
+    <!-- Vertical NO arrows -->
+    <line x1="115" y1="61" x2="115" y2="85" stroke="#D95D1E" stroke-width="1.6" marker-end="url(#arrO)"/>
+    <text x="122" y="77" font-size="8" font-weight="700" fill="#D95D1E">NO</text>
+
+    <line x1="115" y1="140" x2="115" y2="165" stroke="#D95D1E" stroke-width="1.6" marker-end="url(#arrO)"/>
+    <text x="122" y="156" font-size="8" font-weight="700" fill="#D95D1E">NOT FOUND</text>
+
+    <!-- Right Outcome Boxes -->
+    <rect x="290" y="15" width="180" height="46" rx="6" fill="#1B5E3A"/>
+    <text x="380" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Load Certs into mTLS</text>
+    <text x="380" y="49" text-anchor="middle" font-size="8.5" fill="#D5EDE0">Connect AWS IoT Port 443</text>
+
+    <rect x="290" y="88" width="180" height="52" rx="6" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.6"/>
+    <text x="380" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B5E3A">Restore Certs + lastKwh</text>
+    <text x="380" y="122" text-anchor="middle" font-size="8" fill="#4A5550">Write Sectors 1-2 &amp; Sector 4</text>
+    <text x="380" y="133" text-anchor="middle" font-size="8" fill="#4A5550">Seamless board replacement</text>
+
+    <rect x="290" y="168" width="180" height="54" rx="6" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.6"/>
+    <text x="380" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B5E3A">Save Certs &amp; Sync Vault</text>
+    <text x="380" y="202" text-anchor="middle" font-size="8" fill="#4A5550">Write Sectors 1-2, then POST</text>
+    <text x="380" y="213" text-anchor="middle" font-size="8" fill="#4A5550">action: "backup_sync"</text>
+
+    <!-- YES arrows -->
+    <line x1="210" y1="38" x2="286" y2="38" stroke="#1B5E3A" stroke-width="1.8" marker-end="url(#arr2)"/>
+    <text x="248" y="32" text-anchor="middle" font-size="8" font-weight="700" fill="#1B5E3A">YES</text>
+
+    <line x1="210" y1="114" x2="286" y2="114" stroke="#1B5E3A" stroke-width="1.8" marker-end="url(#arr2)"/>
+    <text x="248" y="108" text-anchor="middle" font-size="8" font-weight="700" fill="#1B5E3A">200 OK</text>
+
+    <line x1="210" y1="195" x2="286" y2="195" stroke="#1B5E3A" stroke-width="1.8" marker-end="url(#arr2)"/>
+    <text x="248" y="189" text-anchor="middle" font-size="8" font-weight="700" fill="#1B5E3A">200/409</text>
+
+    <!-- Final MQTT Box -->
+    <rect x="520" y="80" width="142" height="68" rx="8" fill="#D95D1E"/>
+    <text x="591" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">MQTT ONLINE</text>
+    <text x="591" y="122" text-anchor="middle" font-size="8.5" fill="#FFF4ED">Subscribe 6 Topics</text>
+    <text x="591" y="135" text-anchor="middle" font-size="8.5" fill="#FFF4ED">Publish Status &amp; Data</text>
+
+    <line x1="470" y1="38" x2="545" y2="77" stroke="#1B5E3A" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="470" y1="114" x2="516" y2="114" stroke="#1B5E3A" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="470" y1="195" x2="545" y2="151" stroke="#1B5E3A" stroke-width="1.6" marker-end="url(#arr2)"/>
+  </svg>
+</div>
+
+<div class="callout callout-green">
+  <span class="callout-title">Replacement Board Zero-Touch Recovery</span>
+  When replacing a damaged EM26 PCB, enter the original unit's <strong>Hardware ID</strong> in Step 2 of the SoftAP portal.
+  The firmware automatically queries <code>/api/devices/backup</code>, downloads the existing AWS IoT certificates and the last
+  recorded <code>lastKwh</code> / <code>lastKvarh</code> energy totals, and resumes metering without creating a duplicate cloud device.
+</div>
+
+<!-- ==================== SECTION 4 ==================== -->
+<h2><span class="num">04</span> Method B: Serial CLI Provisioning &amp; Calibration (115200 Baud)</h2>
+<p>
+  For bench commissioning, factory QA, or recovery, connect a USB-UART adapter at <strong>115200 baud</strong> (Newline line ending)
+  and use the built-in v3.0.0 CLI commands:
+</p>
+
+<table class="data">
+  <thead>
+    <tr><th>Command</th><th>Syntax / Example</th><th>Action &amp; Flash Impact</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>wifi</code></td><td><code>wifi MyOfficeWiFi SecretPass123</code></td><td>Configures Wi-Fi SSID/password, connects STA, and saves to Sector 0.</td></tr>
+    <tr><td><code>claim</code></td><td><code>claim</code> or <code>claim &lt;token&gt;</code></td><td>Forces HTTPS claim to <code>/api/devices/provision</code> and re-initializes MQTT.</td></tr>
+    <tr><td><code>prov-factory</code></td><td><code>prov-factory</code> (alias: <code>loadcert</code>)</td><td>Writes embedded factory AWS IoT certificates into Sectors 1–2 and starts MQTT.</td></tr>
+    <tr><td><code>calibrate</code></td><td><code>calibrate</code></td><td>Starts interactive 2-step 3-phase calibration (2-minute safety timeout).</td></tr>
+    <tr><td><code>read</code></td><td><code>read</code></td><td>Triggers an immediate single 3-phase measurement sweep and prints dashboard.</td></tr>
+    <tr><td><code>stream on/off</code></td><td><code>stream on</code> / <code>stream off</code></td><td>Toggles continuous Serial 3-phase dashboard printing (default: OFF).</td></tr>
+    <tr><td><code>reset-energy</code></td><td><code>reset-energy</code></td><td>Resets cumulative kWh &amp; kVARh counters in RAM and Sector 4 to <code>0.0</code>.</td></tr>
+    <tr><td><code>status</code></td><td><code>status</code></td><td>Displays flash JEDEC ID, Wi-Fi, HWID, Claim Token, Cloud ID, Calibration, Energy &amp; Offline %.</td></tr>
+    <tr><td><code>mqtt-status</code></td><td><code>mqtt-status</code></td><td>Displays MQTT connection state, Device ID, Broker endpoint, and telemetry/status topics.</td></tr>
+    <tr><td><code>mqtt-reconnect</code></td><td><code>mqtt-reconnect</code></td><td>Re-initializes TLS and reconnects to AWS IoT Core.</td></tr>
+    <tr><td><code>offline-status</code></td><td><code>offline-status</code></td><td>Shows pending offline records, % full, last timestamp, and days of backlog.</td></tr>
+    <tr><td><code>offline-clear</code></td><td><code>offline-clear</code></td><td>Resets offline buffer read/write pointers (zero-latency clear).</td></tr>
+    <tr><td><code>mem</code> / <code>heap</code></td><td><code>mem</code></td><td>Prints free heap, minimum seen heap, and largest contiguous block (mbedTLS check).</td></tr>
+    <tr><td><code>test-flash</code></td><td><code>test-flash</code></td><td>Performs write/read integrity verification on GD25Q128 Sector 5.</td></tr>
+    <tr><td><code>ota</code></td><td><code>ota https://.../firmware.bin</code></td><td>Downloads firmware over HTTPS into inactive OTA partition and reboots.</td></tr>
+    <tr><td><code>e-mem</code></td><td><code>e-mem</code></td><td><strong>Soft Wipe:</strong> Erases Wi-Fi, Calibration, Energy, and Offline Data. <strong>Preserves</strong> AWS IoT certs!</td></tr>
+    <tr><td><code>rst</code></td><td><code>rst</code> (or <code>factory-reset</code>)</td><td><strong>Full 16 MB Chip Erase (0xC7):</strong> Wipes ALL sectors including AWS IoT certs (takes 15–30 s).</td></tr>
+  </tbody>
+</table>
+
+<h3>4.1 Interactive 3-Phase Calibration Workflow</h3>
+<p>Type <code>calibrate</code> in the Serial Monitor while a known reference voltage and load current are applied:</p>
+<pre>1. Type: calibrate
+2. Prompt: Enter reference voltages (2-minute timeout):
+   V1-230.5,V2-231.0,V3-229.8        (Use 0 for unused phases in single-phase setups)
+3. Prompt: Enter reference currents:
+   I1-4.520,I2-4.480,I3-4.510        (Type 'cancel' at any time to abort)
+4. Firmware computes vRefRms &amp; iScale, saves CalibrationRecord to Flash Sector 3, and resumes.</pre>
+
+<!-- ==================== SECTION 5 ==================== -->
+<h2><span class="num">05</span> Post-Provisioning Verification &amp; Troubleshooting</h2>
+<p>Run <code>status</code> and <code>mqtt-status</code> to confirm healthy commissioning:</p>
+<pre>--- SYSTEM &amp; STORAGE STATUS ---
+External Flash Connected : YES (JEDEC ID: 0xC84018)
+Wi-Fi Credentials        : SAVED (SSID: Site_2.4GHz)
+Wi-Fi Connection         : CONNECTED | IP: 192.168.1.45 | Signal: 82%
+Cloud Provisioning       : PROVISIONED (DeviceID: 0001360wem26)
+AWS MQTT Connection      : CONNECTED (Broker: a3abbajlzutkd4-ats.iot.ap-south-1.amazonaws.com)</pre>
+
+<table class="data">
+  <thead>
+    <tr><th>Symptom</th><th>Root Cause in v3.0.0</th><th>Resolution</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>SoftAP <code>ESP32-EnergyMeter-Setup</code> does not appear</td><td>Unit already has saved Wi-Fi in Sector 0 (v3.0.0 does not re-open SoftAP on router loss).</td><td>Connect via Serial and run <code>e-mem</code> (keeps certs) or <code>wifi &lt;ssid&gt; &lt;pass&gt;</code>.</td></tr>
+    <tr><td><code>Verify Connection</code> fails on dual-band router</td><td>Wrong password, 5 GHz-only SSID, or weak RSSI (&lt; -85 dBm).</td><td>Ensure 2.4 GHz radio is enabled on the router and verify password.</td></tr>
+    <tr><td>Cloud Claim returns HTTP <code>403</code></td><td>Claim token rejected for new device.</td><td>Verify Hardware ID is registered or provide valid tenant Claim Token.</td></tr>
+    <tr><td>Offline records not uploading after reconnect</td><td>NTP clock not yet synced (<code>time &lt; 1700000000</code>).</td><td>Ensure UDP Port 123 (<code>pool.ntp.org</code>) is open, or push epoch via <code>/data/time</code>.</td></tr>
+    <tr><td><code>CRITICAL ERROR: Could not communicate with external flash</code></td><td>GD25Q128 SPI wiring or solder joint issue on IO18–IO21.</td><td>Inspect SPI pins (CS=18, MOSI=19, MISO=20, SCK=21) and run <code>test-flash</code>.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

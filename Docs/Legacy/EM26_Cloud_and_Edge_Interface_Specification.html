@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EM26 Smart Energy Meter - Complete Cloud & Edge Interface Specification</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 15mm 18mm 15mm;
+            @bottom-right {
+                content: counter(page);
+            }
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            font-size: 10pt;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            border-bottom: 2px solid #0284c7;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #0f172a;
+            font-size: 20pt;
+            margin: 0 0 4px 0;
+            letter-spacing: -0.5px;
+        }
+        .header .subtitle {
+            color: #64748b;
+            font-size: 11pt;
+            font-weight: 500;
+        }
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 8.5pt;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 13pt;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 6px;
+            margin-top: 22px;
+            margin-bottom: 10px;
+        }
+        h3 {
+            color: #0369a1;
+            font-size: 10.5pt;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 16px 0;
+            font-size: 8.5pt;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        code, pre {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 8pt;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 4px;
+            border-radius: 3px;
+            border: 1px solid #e2e8f0;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 8px 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .tag-in {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 7.5pt;
+        }
+        .tag-out {
+            background: #dcfce7;
+            color: #166534;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 7.5pt;
+        }
+        .note-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 8px 12px;
+            margin: 10px 0;
+            font-size: 8.5pt;
+            border-radius: 0 4px 4px 0;
+        }
+        .warning-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 8px 12px;
+            margin: 10px 0;
+            font-size: 8.5pt;
+            border-radius: 0 4px 4px 0;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>EM26 Smart Energy Meter — Cloud & Edge Interface Specification</h1>
+        <div class="subtitle">Authoritative Communication Protocol, Cloud Control Paths & Telemetry Payload Guide</div>
+        <div style="margin-top: 8px;">
+            <span class="badge">Firmware: v2.7.0</span>
+            <span class="badge">Hardware: ESP32-C6 (160MHz RISC-V)</span>
+            <span class="badge">Storage: 16MB GD25Q128 Flash</span>
+            <span class="badge">Protocol: AWS IoT MQTT mTLS (Port 443 ALPN)</span>
+        </div>
+    </div>
+
+    <h2>1. Executive Protocol & Topic Routing Architecture</h2>
+    <p>The EM26 communicates bi-directionally with AWS IoT Core. The device is uniquely addressed using its 12-character Hardware ID: <code>&lt;deviceId&gt;</code> (e.g., <code>F21A13A8DC4D</code>).</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Dir</th>
+                <th style="width: 32%;">MQTT Topic Path</th>
+                <th style="width: 8%;">QoS</th>
+                <th style="width: 50%;">Function / Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span class="tag-in">INBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/data/config</code></td>
+                <td>1</td>
+                <td>Adjust online live publish & offline storage intervals (persisted to Sector 6 flash)</td>
+            </tr>
+            <tr>
+                <td><span class="tag-in">INBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/data/calibration</code></td>
+                <td>1</td>
+                <td>Dynamic 1-Phase / 3-Phase voltage & current CT reference calibration (persisted to Sector 3)</td>
+            </tr>
+            <tr>
+                <td><span class="tag-in">INBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/data/ota</code></td>
+                <td>1</td>
+                <td>Trigger HTTPS Dual-Partition background firmware upgrade with SHA256 validation</td>
+            </tr>
+            <tr>
+                <td><span class="tag-in">INBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/data/wifi</code></td>
+                <td>1</td>
+                <td>Push remote Wi-Fi router SSID & password (persisted to Sector 0 with zero AP fallback)</td>
+            </tr>
+            <tr>
+                <td><span class="tag-in">INBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/data/time</code></td>
+                <td>1</td>
+                <td>Remote real-time epoch clock synchronization (backup for NTP)</td>
+            </tr>
+            <tr>
+                <td><span class="tag-in">INBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/cmd</code></td>
+                <td>1</td>
+                <td>Direct device control commands: <code>reboot</code>, <code>e-mem</code>, <code>factory_reset</code>, <code>calibrate</code></td>
+            </tr>
+            <tr>
+                <td><span class="tag-out">OUTBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/data/energymeter</code></td>
+                <td>0/1</td>
+                <td>High-speed telemetry stream: Live 3-phase metrics (2s default) and historical offline backlog</td>
+            </tr>
+            <tr>
+                <td><span class="tag-out">OUTBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/data/status</code></td>
+                <td>1</td>
+                <td>Heartbeat status stream (every 60s & boot) + AWS IoT LWT offline payload</td>
+            </tr>
+            <tr>
+                <td><span class="tag-out">OUTBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/ack</code></td>
+                <td>1</td>
+                <td>3-flag numerical acknowledgment vector confirming command verification</td>
+            </tr>
+            <tr>
+                <td><span class="tag-out">OUTBOUND</span></td>
+                <td><code>devices/&lt;deviceId&gt;/data/event</code></td>
+                <td>1</td>
+                <td>Structured JSON event logs for critical state transitions and audit logging</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. Inbound Cloud Commands (What the Cloud Controls)</h2>
+
+    <h3>2.1 Dynamic Telemetry Cadence Configuration</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/data/config</code></p>
+    <p>Configures the independent online and offline cadences without requiring a device reboot. Values are automatically committed to <strong>Sector 6 (`0x006000`)</strong> in external SPI flash and survive power cycles.</p>
+
+    <pre><code>// Example A: Update online telemetry to 2s, offline storage to 5s
+{
+  "online_interval_ms": 2000,
+  "offline_interval_ms": 5000
+}
+
+// Example B: Update online interval only (supports "publish_interval_ms" or "online_interval_ms")
+{
+  "publish_interval_ms": 1000
+}
+
+// Example C: Update offline flash storage interval only
+{
+  "offline_interval_ms": 10000
+}</code></pre>
+
+    <h3>2.2 Dynamic Single-Phase & Three-Phase Calibration</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/data/calibration</code> (or <code>devices/&lt;deviceId&gt;/cmd</code>)</p>
+    <p>Calibrates Voltage and Current without interrupting power. Automatically recalculates internal scalers and saves them to <strong>Sector 3 (`0x003000`)</strong>.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 20%;">Mode</th>
+                <th style="width: 40%;">JSON Payload Format</th>
+                <th style="width: 40%;">Caret Shortcut Format</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Single-Phase Mode</strong><br>(Phases B & C zeroed out)</td>
+                <td><code>{"v1":230.0, "v2":0.0, "v3":0.0, "i1":5.0, "i2":0.0, "i3":0.0}</code></td>
+                <td><code>230,0,0^5,0,0</code></td>
+            </tr>
+            <tr>
+                <td><strong>Three-Phase Mode</strong><br>(Full balanced calculation)</td>
+                <td><code>{"v1":230.0, "v2":230.0, "v3":230.0, "i1":5.0, "i2":5.0, "i3":5.0}</code></td>
+                <td><code>230,230,230^5,5,5</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h3>2.3 Over-The-Air (OTA) Firmware Upgrade</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/data/ota</code></p>
+    <p>Commands the ESP32-C6 to stream and flash signed binary firmware into the secondary partition via HTTPS, verifying SHA-256 before switching active boot slot.</p>
+    <pre><code>{
+  "url": "https://firmware-repo.s3.amazonaws.com/EM26_Arduino.ino.bin",
+  "version": "v2.7.0",
+  "sha256": "da29601a99f7ed5a876c6400eba623fd4084edf6531fb4380fa949cf2dea7e14"
+}</code></pre>
+
+    <h3>2.4 Remote Wi-Fi Credential Migration</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/data/wifi</code></p>
+    <p>Remotely points the meter to a new SSID and password without forcing physical button presses or captive portal downtime.</p>
+    <pre><code>// JSON Format:
+{
+  "ssid": "Plant_Network_2.4G",
+  "password": "FactoryPassword#2026"
+}
+
+// Caret Format:
+1^Plant_Network_2.4G^FactoryPassword#2026</code></pre>
+
+    <h3>2.5 System Commands</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/cmd</code></p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 20%;">Command</th>
+                <th style="width: 35%;">Action Performed</th>
+                <th style="width: 45%;">Safety & Sector Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>reboot</code></td>
+                <td>Flushes cumulative energy to Sector 4 and executes clean restart.</td>
+                <td>Zero data loss; restarts in 500ms.</td>
+            </tr>
+            <tr>
+                <td><code>e-mem</code></td>
+                <td>Erases Wi-Fi (S0), Calibration (S3), Energy (S4), Metadata (S5), and 15MB offline buffer.</td>
+                <td><strong>PRESERVES AWS IoT Certificates & Key (Sectors 1 & 2)</strong>. Cloud connection is never lost.</td>
+            </tr>
+            <tr>
+                <td><code>factory_reset</code></td>
+                <td>Complete hardware flash erase (0xC7) wiping all 16MB.</td>
+                <td>Wipes everything including certificates; returns meter to unprovisioned state.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>3. Outbound Edge Data (What the Meter Publishes to Cloud)</h2>
+
+    <h3>3.1 High-Speed Telemetry Stream</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/data/energymeter</code></p>
+    <p>Dispatched every <strong>2 seconds (default)</strong> when online. Also used for flushing historical records upon Wi-Fi reconnection.</p>
+
+    <div class="note-box">
+        <strong>Payload Grammar:</strong><br>
+        <code>deviceId ^ unixTs ^ nodeId ^ V:a,b,c ^ I:a,b,c ^ F:a,b,c ^ PA:a,b,c,tot ^ QA:a,b,c,tot ^ SA:a,b,c,tot ^ PF:a,b,c,tot</code>
+    </div>
+
+    <h4>A. Live Online Telemetry Example (Full Parameters):</h4>
+    <pre><code>F21A13A8DC4D^1793328700^1^V:228.1,227.9,228.4^I:0.360,0.355,0.362^F:50.00,50.00,50.00^PA:81.5,80.9,82.6,245.0^QA:12.1,11.8,12.4,36.3^SA:82.4,81.8,83.5,247.7^PF:0.989,0.989,0.989,0.989</code></pre>
+
+    <h4>B. Offline Backlog Flush Example (V & I with 0s for Unmeasured Fields):</h4>
+    <pre><code>F21A13A8DC4D^1793328650^1^V:226.5,0.0,0.0^I:0.300,0.000,0.000^F:0.00,0.00,0.00^PA:0.0,0.0,0.0,0.0^QA:0.0,0.0,0.0,0.0^SA:0.0,0.0,0.0,0.0^PF:0.000,0.000,0.000,0.000</code></pre>
+
+    <h3>3.2 Heartbeat & Network Health Stream</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/data/status</code></p>
+    <p>Dispatched every <strong>60 seconds</strong>, immediately upon boot, and configured as AWS IoT Last Will and Testament (LWT) payload <code>offline</code>.</p>
+    <div class="note-box">
+        <strong>Payload Grammar:</strong><br>
+        <code>deviceId ^ unixTs ^ fwVer ^ configId ^ cfgVer ^ linkCode ^ ip ^ rssi ^ tempC ^ uptimeSec</code>
+    </div>
+    <pre><code>F21A13A8DC4D^1793328754^v2.7.0^^1^1^10.68.189.216^-32^39.8^1080</code></pre>
+
+    <div class="page-break"></div>
+
+    <h3>3.3 Command Acknowledgment Vector</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/ack</code></p>
+    <p>Provides instantaneous confirmation that inbound cloud commands were successfully ingested and committed to non-volatile flash.</p>
+    <div class="note-box">
+        <strong>Payload Grammar:</strong> <code>C ^ O ^ W</code>
+        <ul>
+            <li><strong>C (Config / Calibration):</strong> <code>1</code> = Calibration or telemetry interval committed to flash.</li>
+            <li><strong>O (OTA):</strong> <code>1</code> = OTA firmware download initiated.</li>
+            <li><strong>W (Wi-Fi):</strong> <code>1</code> = Wi-Fi credentials updated; reconnecting.</li>
+        </ul>
+    </div>
+    <pre><code>1^0^0    // Confirms interval or calibration saved to flash</code></pre>
+
+    <h3>3.4 Structured JSON Event Stream</h3>
+    <p><strong>Topic Path:</strong> <code>devices/&lt;deviceId&gt;/data/event</code></p>
+    <p>Provides real-time machine-readable event notifications for cloud infrastructure logging.</p>
+    <pre><code>{
+  "deviceId": "F21A13A8DC4D",
+  "timestamp": 1793328755,
+  "event": "config_updated",
+  "type": "info",
+  "message": "Configuration updated and saved to flash"
+}</code></pre>
+
+    <h2>4. Flash Memory Map & Offline Buffer Architecture</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 18%;">Address Range</th>
+                <th style="width: 14%;">Sector</th>
+                <th style="width: 18%;">Partition</th>
+                <th style="width: 50%;">Contents & Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>0x000000 - 0x000FFF</code></td>
+                <td>Sector 0</td>
+                <td>System (4KB)</td>
+                <td>Wi-Fi SSID, Password, BSSID, Channel, Hardware ID, Claim Token</td>
+            </tr>
+            <tr>
+                <td><code>0x001000 - 0x002FFF</code></td>
+                <td>Sectors 1-2</td>
+                <td>System (8KB)</td>
+                <td>AWS IoT Device Certificate (PEM) & Private Key (Preserved on e-mem)</td>
+            </tr>
+            <tr>
+                <td><code>0x003000 - 0x003FFF</code></td>
+                <td>Sector 3</td>
+                <td>System (4KB)</td>
+                <td>Single/Three-Phase Calibration reference voltages & CT multipliers</td>
+            </tr>
+            <tr>
+                <td><code>0x004000 - 0x004FFF</code></td>
+                <td>Sector 4</td>
+                <td>System (4KB)</td>
+                <td>Cumulative Active (kWh) & Reactive (kVARh) Energy Registers</td>
+            </tr>
+            <tr>
+                <td><code>0x005000 - 0x005FFF</code></td>
+                <td>Sector 5</td>
+                <td>System (4KB)</td>
+                <td>Offline Ring Buffer Pointers (writeIndex, readIndex, count, CRC)</td>
+            </tr>
+            <tr>
+                <td><code>0x006000 - 0x006FFF</code></td>
+                <td>Sector 6</td>
+                <td>System (4KB)</td>
+                <td><strong>Persistent Interval Config (Online 2s & Offline 5s)</strong></td>
+            </tr>
+            <tr>
+                <td><code>0x007000 - 0x0FFFFF</code></td>
+                <td>Sectors 7-255</td>
+                <td>Reserved</td>
+                <td>Reserved for future expansion (up to 1MB boundary)</td>
+            </tr>
+            <tr>
+                <td><code>0x100000 - 0xFFFFFF</code></td>
+                <td>Sectors 256-4095</td>
+                <td>Offline (15MB)</td>
+                <td><strong>491,520 Compact 32-Byte V/I Records</strong> (~28.4 days at 5s, ~11.4 days at 2s)</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

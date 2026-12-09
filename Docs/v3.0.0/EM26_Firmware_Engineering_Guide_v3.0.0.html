@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EM26 Firmware Engineering & Architecture Guide (v3.0.0)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm 16mm 14mm;
+    @bottom-left {
+      content: "EM26 Firmware Engineering & Architecture Guide (v3.0.0)";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      color: #5C6B63;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #1B5E3A;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1E2421;
+    font-size: 9.2pt;
+    line-height: 1.48;
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    padding: 24mm 20mm 20mm 20mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(155deg, #FFFFFF 0%, #F3FAF6 55%, #FFF4EC 100%);
+    page-break-after: always;
+  }
+  .cover-top-bar {
+    height: 8px;
+    width: 100%;
+    background: linear-gradient(90deg, #1B5E3A 0%, #D95D1E 50%, #1B5E3A 100%);
+    border-radius: 4px;
+    margin-bottom: 26px;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: #ECF7F0;
+    color: #1B5E3A;
+    border: 1px solid #A8D5BA;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 26pt;
+    font-weight: 800;
+    color: #163826;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .cover h1 span { color: #D95D1E; }
+  .cover-sub {
+    font-size: 11.2pt;
+    color: #4A5550;
+    max-width: 160mm;
+    margin-bottom: 22px;
+  }
+  .cover-diagram {
+    background: #FFFFFF;
+    border: 1px solid #D6E2DA;
+    border-left: 5px solid #D95D1E;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 6px 0 20px 0;
+  }
+  .cover-meta {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 1px solid #D6E2DA;
+  }
+  .cover-meta td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #E8EFEA;
+    font-size: 8.9pt;
+  }
+  .cover-meta td:first-child {
+    width: 34%;
+    font-weight: 700;
+    color: #1B5E3A;
+    background: #F4FAF6;
+  }
+  .cover-footer {
+    border-top: 2px solid #D95D1E;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #5C6B63;
+  }
+
+  h2 {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #1B5E3A;
+    border-bottom: 2px solid #D95D1E;
+    padding-bottom: 4px;
+    margin: 15px 0 8px 0;
+    page-break-after: avoid;
+  }
+  h2 .num { color: #D95D1E; margin-right: 6px; }
+  h3 {
+    font-size: 10.3pt;
+    font-weight: 700;
+    color: #163826;
+    margin: 11px 0 5px 0;
+    page-break-after: avoid;
+  }
+  p { margin-bottom: 7px; }
+  ul, ol { margin: 5px 0 8px 18px; }
+  li { margin-bottom: 3px; }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 12px 0;
+    font-size: 8.1pt;
+    page-break-inside: avoid;
+  }
+  table.data th {
+    background: #1B5E3A;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+    border: 1px solid #1B5E3A;
+  }
+  table.data td {
+    padding: 5px 8px;
+    border: 1px solid #D6E2DA;
+    vertical-align: top;
+  }
+  table.data tr:nth-child(even) td { background: #F7FBF8; }
+
+  code {
+    font-family: 'Consolas', 'Cascadia Code', monospace;
+    font-size: 8pt;
+    background: #FFF4ED;
+    color: #B8430D;
+    padding: 1px 4px;
+    border-radius: 3px;
+    border: 1px solid #FAD7C4;
+  }
+  pre {
+    font-family: 'Consolas', 'Cascadia Code', monospace;
+    font-size: 7.7pt;
+    line-height: 1.38;
+    background: #18231D;
+    color: #E8F3EC;
+    padding: 8px 11px;
+    border-radius: 6px;
+    border-left: 4px solid #D95D1E;
+    margin: 6px 0 10px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+
+  .callout {
+    padding: 8px 11px;
+    border-radius: 6px;
+    margin: 8px 0 11px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+  .callout-orange {
+    background: #FFF4ED;
+    border: 1px solid #F7C9AE;
+    border-left: 4px solid #D95D1E;
+  }
+  .callout-green {
+    background: #ECF7F0;
+    border: 1px solid #B7DEC6;
+    border-left: 4px solid #1B5E3A;
+  }
+  .callout-title { font-weight: 700; margin-bottom: 2px; display: block; }
+  .callout-orange .callout-title { color: #B8430D; }
+  .callout-green .callout-title { color: #1B5E3A; }
+
+  .mod-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 6px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .mod-card {
+    border: 1px solid #D6E2DA;
+    border-left: 3.5px solid #1B5E3A;
+    border-radius: 5px;
+    padding: 8px 10px;
+    background: #FAFDFB;
+  }
+  .mod-card.orange { border-left-color: #D95D1E; background: #FFFBF8; }
+  .mod-card h4 { font-size: 9pt; color: #163826; margin-bottom: 3px; }
+  .mod-card p { font-size: 8pt; margin-bottom: 0; color: #3D4A43; }
+
+  .svg-box {
+    border: 1px solid #D6E2DA;
+    border-radius: 8px;
+    padding: 9px;
+    background: #FAFDFB;
+    margin: 7px 0 11px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-top-bar"></div>
+    <div class="cover-badge">Firmware Engineering &amp; Architecture Reference</div>
+    <h1>EM26 ESP32-C6 Firmware<br><span>Engineering Guide (v3.0.0)</span></h1>
+    <p class="cover-sub">
+      Deep-dive technical documentation of all 10 firmware modules, 3-phase DSP &amp; anti-ghosting ADC sampling,
+      16 MB GD25Q128 flash layout, dual-cadence RAM/Flash buffering, mTLS cloud stack, OTA, and watchdog safety.
+    </p>
+
+    <div class="cover-diagram">
+      <svg viewBox="0 0 680 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="664" height="32" rx="6" fill="#1B5E3A"/>
+        <text x="340" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">EM26_Arduino.ino — Coordinator &amp; Dual-Cadence Loop (Watchdog + OTA Gate)</text>
+
+        <rect x="8" y="50" width="212" height="38" rx="5" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.4"/>
+        <text x="114" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="#1B5E3A">Metrology &amp; DSP</text>
+        <text x="114" y="80" text-anchor="middle" font-size="7.8" fill="#4A5550">AdcSampler | PowerCalculator | Calibrator</text>
+
+        <rect x="234" y="50" width="212" height="38" rx="5" fill="#FFF4ED" stroke="#D95D1E" stroke-width="1.4"/>
+        <text x="340" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="#B8430D">Storage &amp; Persistence</text>
+        <text x="340" y="80" text-anchor="middle" font-size="7.8" fill="#4A5550">ExternalFlashManager | OfflineStorage</text>
+
+        <rect x="460" y="50" width="212" height="38" rx="5" fill="#ECF7F0" stroke="#1B5E3A" stroke-width="1.4"/>
+        <text x="566" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="#1B5E3A">Connectivity &amp; Cloud</text>
+        <text x="566" y="80" text-anchor="middle" font-size="7.8" fill="#4A5550">WifiProv | CloudProv | MqttManager | OTA</text>
+
+        <rect x="8" y="98" width="664" height="32" rx="6" fill="#D95D1E"/>
+        <text x="340" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Hardware Layer: ESP32-C6 (ADC1 IO0–IO5) | SPI NOR GD25Q128 (IO18–IO21) | 30s Task WDT &amp; Heap Guard</text>
+      </svg>
+    </div>
+
+    <table class="cover-meta">
+      <tr><td>Firmware Release</td><td><strong>v3.0.0</strong> (<code>Firmware/EM26_Arduino/</code>)</td></tr>
+      <tr><td>Target MCU &amp; Board</td><td>ESP32-C6 (<code>esp32:esp32:esp32c6</code>), 12-bit ADC1, 2.4 GHz Wi-Fi 6</td></tr>
+      <tr><td>External Memory</td><td>GigaDevice GD25Q128ESIGR (16 MB SPI NOR, 4096 x 4 KB sectors)</td></tr>
+      <tr><td>Core Libraries</td><td><code>WiFiClientSecure</code>, <code>PubSubClient</code> (2048 B buf), <code>ArduinoJson</code>, <code>Update</code>, <code>esp_task_wdt</code></td></tr>
+      <tr><td>Target Audience</td><td>Firmware Engineers, Embedded Systems Architects, QA Engineers</td></tr>
+    </table>
+  </div>
+
+  <div class="cover-footer">
+    <span>Kaveon / 360watts — EM26 Embedded Engineering</span>
+    <span>Document ID: EM26-FW-v3.0.0</span>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1 ==================== -->
+<h2><span class="num">01</span> Boot Sequence &amp; Main Loop Architecture</h2>
+<p>
+  <code>EM26_Arduino.ino</code> orchestrates 10 singleton C++ subsystems in a deterministic, non-blocking single-task
+  superloop (<code>loopTask</code>) protected by a 30-second hardware Task Watchdog Timer.
+</p>
+
+<table class="data">
+  <thead><tr><th>Boot Phase</th><th>Initializer Call</th><th>Responsibility &amp; Failure Handling</th></tr></thead>
+  <tbody>
+    <tr><td>Phase 0</td><td><code>Watchdog.begin()</code></td><td>Configures 30s <code>esp_task_wdt</code> with panic enabled; records baseline free heap &amp; max contiguous block.</td></tr>
+    <tr><td>Phase 1</td><td><code>FlashStorage.begin()</code><br><code>OfflineStorage.begin()</code></td><td>Initializes SPI on <code>IO18–21</code>, verifies JEDEC <code>0x00C84018</code>, loads ping-pong offline metadata (Sectors 5 &amp; 7).</td></tr>
+    <tr><td>Phase 2</td><td><code>MeterSampler.begin()</code><br><code>MeterCalculator.begin()</code></td><td>Sanitizes <code>IO0–IO5</code> (disables pullups/JTAG on <code>IO5</code>), sets 12-bit 11 dB ADC, loads Sector 3 cal &amp; Sector 4 kWh.</td></tr>
+    <tr><td>Phase 3</td><td><code>Calibrator.begin()</code></td><td>Sets calibration FSM to <code>CAL_STATE_IDLE</code>.</td></tr>
+    <tr><td>Phase 4</td><td><code>WifiManager.begin()</code></td><td>Loads Sector 0; connects STA (with BSSID/channel lock) + NTP, or launches SoftAP if unprovisioned.</td></tr>
+    <tr><td>Phase 5</td><td><code>CloudProvisioner.begin()</code><br><code>MqttClient.begin()</code></td><td>Resolves mTLS certs (Flash &rarr; Backup Vault &rarr; HTTPS Claim), allocates 64-slot RAM batch, connects Port 443 ALPN.</td></tr>
+    <tr><td>Phase 6</td><td><code>OtaUpdater.begin()</code></td><td>Readies dual-partition HTTPS OTA rollback engine.</td></tr>
+  </tbody>
+</table>
+
+<h3>1.1 Main Loop Execution Order</h3>
+<ol>
+  <li><strong>Watchdog &amp; Heap Guard:</strong> <code>Watchdog.update()</code> feeds WDT and checks memory every 5s.</li>
+  <li><strong>OTA Gate:</strong> If <code>OtaUpdater.isOtaInProgress()</code> is true, telemetry &amp; network polling yield immediately.</li>
+  <li><strong>Network Tick:</strong> <code>WifiManager.update()</code> services SoftAP HTTP/DNS or STA reconnects; if STA comes up late, lazily starts <code>CloudProvisioner</code> + <code>MqttClient</code>; <code>MqttClient.update()</code> runs <code>_mqttClient.loop()</code>, RAM batch flush (5 rec/150ms), offline flash replay (5 rec/400ms), and 60s status heartbeat.</li>
+  <li><strong>Serial CLI &amp; Calibration:</strong> Parses newline-terminated commands; routes active calibration lines to <code>Calibrator</code> (with 2-minute timeout).</li>
+  <li><strong>Dual Independent Cadence Engine:</strong> Selects <code>_telemetryIntervalMs</code> (online, default 2s) or <code>_offlineIntervalMs</code> (offline, default 5s) from Sector 6, samples all 6 ADC channels, computes 3-phase parameters, and pushes to either RAM batch (online) or 15 MB flash (offline).</li>
+</ol>
+
+<!-- ==================== SECTION 2 ==================== -->
+<h2><span class="num">02</span> 3-Phase Metrology, Anti-Ghosting ADC &amp; DSP</h2>
+
+<h3>2.1 Anti-Ghosting S/H Capacitor Design (<code>AdcSampler</code>)</h3>
+<p>
+  All 6 ADC1 channels (<code>IO0–IO2</code> voltage, <code>IO3–IO5</code> current) share a single internal Sample &amp; Hold (S/H)
+  capacitor on the ESP32-C6. Switching directly between channels causes cross-talk ("ghosting"). v3.0.0 eliminates this via:
+</p>
+<ul>
+  <li><strong>GPIO Sanitization:</strong> <code>gpio_reset_pin()</code> + <code>gpio_pullup_dis()</code> + <code>gpio_pulldown_dis()</code> on all 6 pins (critical for <code>IO5</code>, which defaults to MTDI/JTAG).</li>
+  <li><strong>MUX Settling &amp; Dummy Reads:</strong> <code>200 &micro;s</code> delay (<code>MUX_SETTLE_DELAY_US</code>) + <code>3</code> discarded <code>analogRead()</code> calls (<code>10 &micro;s</code> apart) before each burst.</li>
+  <li><strong>Coherent Burst Capture:</strong> Static <code>uint16_t s_sampleBuffer[1000]</code> (zero stack/heap alloc) paced at exact <code>100 &micro;s</code> intervals via <code>micros()</code> = <strong>100 ms</strong> (5 full 50 Hz AC cycles per channel).</li>
+  <li><strong>Zero-Crossing &amp; True RMS:</strong> Computes DC midpoint, subtracts DC offset for True RMS counts, and detects rising zero-crossings with adaptive hysteresis (5% of peak-to-peak or 10 counts) to measure line frequency and phase timestamps.</li>
+</ul>
+
+<h3>2.2 Electrical Parameter Computation (<code>PowerCalculator</code>)</h3>
+<ul>
+  <li><strong>Voltage:</strong> <code>V_rms = 230.0 * (rawRms / vRefRms)</code>; clamped to <code>0.0 V</code> if <code>&lt; 10.0 V</code>.</li>
+  <li><strong>Current:</strong> SCT-013 (100 A : 50 mA, 2000:1) with 50 &Omega; burden: <code>I_rms = ((rawRms * 3.3 / 4095) / 50.0) * 2000.0 * iScale</code>; noise floor clamped below <code>0.05 A</code>.</li>
+  <li><strong>Displacement Power Factor:</strong> Uses live measured AC period <code>1e6 / lineFreqHz</code> to compute modulo phase difference between V and I zero-crossings, subtracting <code>CT_HARDWARE_PHASE_LEAD_DEG = 2.4&deg;</code>. Near-unity PF (<code>&gt; 0.985</code>) snaps to <code>1.0</code>.</li>
+  <li><strong>Line-to-Line &amp; Energy:</strong> Balanced 120&deg; formula <code>V_LL = sqrt(V1&sup2; + V2&sup2; + V1&middot;V2)</code>; integrates kWh and kVARh every tick (guarded against <code>deltaMs &gt; 10000</code>) and auto-saves to Sector 4 every 60 seconds.</li>
+</ul>
+
+<!-- ==================== SECTION 3 ==================== -->
+<h2 class="page-break"><span class="num">03</span> External 16 MB GD25Q128 Flash Architecture</h2>
+<p>
+  All persistent state lives in the external <strong>GD25Q128ESIGR</strong> (16 MB = 4,096 x 4 KB sectors) on SPI
+  (<code>CS=18, MOSI=19, MISO=20, SCK=21</code>), keeping internal ESP32 flash dedicated to dual-partition OTA.
+</p>
+
+<table class="data">
+  <thead><tr><th>Sector(s)</th><th>Address Range</th><th>Data Structure</th><th>Purpose &amp; Reset Behavior</th></tr></thead>
+  <tbody>
+    <tr><td>Sector 0</td><td><code>0x000000–0x000FFF</code></td><td><code>WifiRecord</code></td><td>SSID, password, HWID, Claim Token, 2.4 GHz BSSID &amp; channel. Wiped by <code>e-mem</code> &amp; <code>rst</code>.</td></tr>
+    <tr><td>Sectors 1–2</td><td><code>0x001000–0x002FFF</code></td><td><code>CloudRecord</code> (8 KB)</td><td>Device ID, AWS IoT host, PEM cert (2 KB), RSA key (2 KB). <strong>Preserved by <code>e-mem</code></strong>; wiped by <code>rst</code>.</td></tr>
+    <tr><td>Sector 3</td><td><code>0x003000–0x003FFF</code></td><td><code>CalibrationRecord</code></td><td><code>v1..3RefRms</code>, <code>i1..3Scale</code>, validity flags. Wiped by <code>e-mem</code> &amp; <code>rst</code>.</td></tr>
+    <tr><td>Sector 4</td><td><code>0x004000–0x004FFF</code></td><td><code>EnergyRecord</code></td><td>Double-precision <code>activeEnergyKwh</code> &amp; <code>reactiveEnergyKvarh</code>. Wiped by <code>e-mem</code> &amp; <code>rst</code>.</td></tr>
+    <tr><td>Sector 5 &amp; 7</td><td><code>0x005000</code> &amp; <code>0x007000</code></td><td><code>OfflineMetaRecord</code> A/B</td><td>Ping-pong wear-leveled ring pointers (<code>seq</code>, <code>writeIndex</code>, <code>readIndex</code>, <code>count</code>, checksum).</td></tr>
+    <tr><td>Sector 6</td><td><code>0x006000–0x006FFF</code></td><td><code>IntervalConfigRecord</code></td><td>Persistent <code>onlineIntervalMs</code> &amp; <code>offlineIntervalMs</code>.</td></tr>
+    <tr><td>Sectors 256–4095</td><td><code>0x100000–0x1000000</code></td><td><code>OfflineRecord</code> (32 B)</td><td>15 MB circular buffer: 3,840 sectors &times; 128 records = <strong>491,520 records</strong>.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout callout-green">
+  <span class="callout-title">Key Distinction: <code>e-mem</code> vs <code>rst</code> (<code>factory-reset</code>)</span>
+  <code>e-mem</code> erases Sectors 0, 3, 4, 5–15, and the 15 MB offline area while <strong>preserving Sectors 1 &amp; 2 (AWS IoT Certs/Keys)</strong>—ideal for field Wi-Fi/site reprovisioning. <code>rst</code> issues hardware <code>CMD_CHIP_ERASE (0xC7)</code>, wiping all 16 MB in 15–30 seconds.
+</div>
+
+<!-- ==================== SECTION 4 ==================== -->
+<h2><span class="num">04</span> Connectivity, Buffering, OTA &amp; Watchdog Modules</h2>
+
+<div class="mod-grid">
+  <div class="mod-card">
+    <h4>WifiProvManager</h4>
+    <p>Disables modem sleep (<code>WIFI_PS_NONE</code>), enables <code>WPA3_SAE_PWE_BOTH</code> + PMF, locks onto strongest 2.4 GHz BSSID/channel, and serves Two-Step SoftAP Captive Portal (<code>/scan</code>, <code>/verify</code>, <code>/save</code>). Never re-opens SoftAP once provisioned.</p>
+  </div>
+  <div class="mod-card orange">
+    <h4>CloudProvisioning</h4>
+    <p>4-stage resolution: Flash Sectors 1–2 &rarr; Backup Vault (<code>/api/devices/backup</code> restore + <code>lastKwh</code>) &rarr; Optional Hardcoded flag &rarr; HTTPS Claim (<code>/api/devices/provision</code>) + automatic <code>backup_sync</code>.</p>
+  </div>
+  <div class="mod-card orange">
+    <h4>MqttManager</h4>
+    <p>Port 443 ALPN (<code>x-amzn-mqtt-ca</code>), mTLS, 64-slot RAM ring buffer (flushes 30 rec/min in chunks of 5), automatic <code>divertRamBatchToOffline()</code> on drop, and NTP-gated offline replay.</p>
+  </div>
+  <div class="mod-card">
+    <h4>OfflineStorageManager</h4>
+    <p>Packed 32 B records (<code>0xE260</code> + checksum), Sector-boundary erase on write, batched meta saves (every 12 records or 60s), and 95% FIFO rotation (drops 1 day = 43,200 records).</p>
+  </div>
+  <div class="mod-card">
+    <h4>OtaManager</h4>
+    <p>Streams HTTPS firmware binary in <code>2048 B</code> chunks (60s timeout) to inactive ESP32 OTA partition via <code>Update</code>, persists kWh first, and triggers clean reboot with bootloader rollback support.</p>
+  </div>
+  <div class="mod-card orange">
+    <h4>SystemWatchdog</h4>
+    <p>30s hardware Task WDT + 5s heap fragmentation monitor. Warns below <code>45 KB</code> free heap; triggers emergency kWh/meta save + clean reboot if free heap &lt; <code>25 KB</code> or max contiguous block &lt; <code>12 KB</code> (mbedTLS safety).</p>
+  </div>
+</div>
+
+<h3>4.1 Evolution Summary: Legacy (v1.x / v2.x) &rarr; Production v3.0.0</h3>
+<table class="data">
+  <thead><tr><th>Area</th><th>Legacy Firmware (v1.x / v2.x)</th><th>Production v3.0.0</th></tr></thead>
+  <tbody>
+    <tr><td>Wi-Fi Reliability</td><td>Basic STA connect; failed on dual-band / WPA3 band-steering routers.</td><td>Full 2.4 GHz BSSID + Channel lock, <code>WIFI_PS_NONE</code>, <code>WPA3_SAE_PWE_BOTH</code>, 2-step <code>/verify</code> portal.</td></tr>
+    <tr><td>Online Telemetry</td><td>Direct publish per sample; lost data on brief MQTT/Wi-Fi blips.</td><td>64-slot RAM ring buffer (2s sample &rarr; 60s batch flush) + instant flash spillover on drop.</td></tr>
+    <tr><td>Offline Storage</td><td>Single metadata sector; vulnerable to power-loss corruption.</td><td>15 MB ring buffer + Ping-Pong A/B metadata (Sectors 5 &amp; 7) + 95% FIFO rotation + NTP timestamp reconstruction.</td></tr>
+    <tr><td>Cloud Recovery</td><td>Re-claiming after flash wipe created duplicate devices or lost kWh.</td><td>Automatic Cloud Backup Vault (<code>/api/devices/backup</code>) restores certs + <code>lastKwh</code> seamlessly.</td></tr>
+    <tr><td>Memory &amp; Stability</td><td>Dynamic String/stack allocations risked mbedTLS heap exhaustion.</td><td>Static ADC/MQTT buffers + 30s Hardware WDT + 12 KB contiguous block guard with graceful save-and-reboot.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

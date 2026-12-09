@@ -1,0 +1,9 @@
+Removed Pin From Net: NetName=PH1 Pin=V2-1
+Removed Pin From Net: NetName=NE Pin=V2-2
+Removed Member From Class: ClassName=CT and ZMPT Member=V2
+Change Component Designator: OldDesignator=RED NewDesignator=RED LED1
+Change Component Designator: OldDesignator=RED NewDesignator=RED LED2
+Added Member To Class: ClassName=Power Supply Member=Component RED LED2 CMD17-21VGC/TR8
+Added Room: Name=CT and ZMPT
+Added Room: Name=ESP32 C6
+Added Room: Name=Power Supply

@@ -1,0 +1,18 @@
+.GD25Q128ESIGR :1 ;NOR Flash
+SOIC127P790X216-8N
+*STM IC
+*NGS
+*PLB 1="CS#" 2="SO (IO1)" 3="WP# (IO2)" 4="VSS" 5="SI (IO0)" 6="SCLK" 7="HOLD#/RESET# (IO3)" 8="VCC"
+*MXP 8
+*DFN GD25Q128ESIGR
+~!Manufacturer_Name (GigaDevice Semiconductor (HK) Limited)
+~!Manufacturer_Part_Number (GD25Q128ESIGR)
+~!Mouser Part Number (363-GD25Q128ESIGR)
+~!Link Mouser Price/Stock (https://www.mouser.co.uk/ProductDetail/GigaDevice/GD25Q128ESIGR?qs=GedFDFLaBXEn3Si%252BVvAJYw%3D%3D)
+~!Arrow Part Number (-)
+~!Arrow Price/Stock (-)
+~!Link Datasheet (https://www.mouser.vn/ProductDetail/GigaDevice/GD25Q128ESIGR?qs=GedFDFLaBXEn3Si%252BVvAJYw%3D%3D)
+~!Height (2.16mm)
+~!3D_Model (GD25Q128ESIGR)
+GD25Q128ESIGR
+1.1!U 2.1!U 3.1!U 4.1!U 8.1!U 7.1!U 6.1!U 5.1!U 

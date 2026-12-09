@@ -1,0 +1,9 @@
+Added Pin To Net: NetName=Net*_1 Pin=R18-1
+Change Net Name : Old Net Name=Net*_1 New Net Name=PH1
+Added Pin To Net: NetName=NetF1_1 Pin=F1-1
+Added Pin To Net: NetName=NetF1_1 Pin=J1-1
+Added Net: Name=NetF1_1
+Added Member To Class: ClassName=Power Supply Member=Component RED LED1 CMD17-21VGC/TR8
+Added Room: Name=CT and ZMPT
+Added Room: Name=ESP32 C6
+Added Room: Name=Power Supply

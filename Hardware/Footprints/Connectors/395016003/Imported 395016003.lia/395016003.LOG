@@ -1,0 +1,28 @@
+PCAD Importer Log
+Project : 395016003.LibPkg
+
+Section : C:\Users\jagath\Documents\Kaveon\EM26\Footprints\Connectors\395016003\395016003.lia
+    Section : PCB Library - 395016003.PcbLib
+        Section : Load Messages
+            Warning - 1 : Skipping Token 395016003_1 On Line 123
+            Warning - 1 : Skipping Token attachedSymbol On Line 184
+        EndSection
+
+        Section : Import Messages
+        EndSection
+    EndSection
+
+    Section : SCH Library - 395016003.SchLib
+        Section : Parsing Messages
+            Warning - 1 : Skipping Token padStyleDef On Line 9
+            Warning - 1 : Skipping Token multiLayer On Line 84
+            Warning - 1 : Skipping Token layerContents On Line 89
+            Warning - 1 : Skipping Token layerContents On Line 97
+            Warning - 1 : Skipping Token layerContents On Line 101
+            Warning - 1 : Skipping Token layerContents On Line 111
+        EndSection
+
+        Section : Generating SCH Library - 395016003.SchLib
+        EndSection
+    EndSection
+EndSection

@@ -1,0 +1,9 @@
+Manufacturer=GigaDevice Semiconductor (HK) Limited
+PartNumber=GD25Q128ESIGR
+PartCategory=Integrated Circuit
+PackageCategory=Small Outline Packages
+PinCount=8
+Version=1.1
+Released=2022-02-21 17:41:23
+Downloaded=2026-07-13 01:29:26
+3D=Y

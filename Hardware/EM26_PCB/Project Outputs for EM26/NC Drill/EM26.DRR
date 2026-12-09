@@ -1,0 +1,26 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: EM26.PcbDoc   01-08-2026  06:19:19
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : EM26.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.25mm (10mil)                                            Round             12        PTH        12.29mm (0.48inch)
+T2      0.3mm (12mil)                                             Round             262       PTH        799.91mm (31.49inch)
+T3      0.74mm (29mil)                                            Round             9         PTH        59.13mm (2.33inch)
+T4      0.813mm (32mil)                                           Round             8         PTH        22.86mm (0.90inch)
+T5      0.85mm (33mil)                                            Round             2         PTH        15.00mm (0.59inch)
+T6      1mm (39mil)                                               Round             16        PTH        149.26mm (5.88inch)
+T7      1.016mm (40mil)                                           Round             6         PTH        79.24mm (3.12inch)
+T8      1.02mm (40mil)                                            Round             5         PTH        10.16mm (0.40inch)
+T9      1.295mm (51mil)                                           Round             7         PTH        136.15mm (5.36inch)
+T10     1.3mm (51mil)                                             Round             4         PTH        73.54mm (2.90inch)
+T11     1.32mm (52mil)                                            Round             2         PTH        22.50mm (0.89inch)
+T12     3mm (118mil)                                              Round             4         PTH        289.03mm (11.38inch)
+T13     0.9mm (35mil)                                             Round             6         NPTH       44.21mm (1.74inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              343
+
+Total Processing Time (hh:mm:ss) : 00:00:01
